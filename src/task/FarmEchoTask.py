@@ -4,13 +4,18 @@ import time
 
 import numpy as np
 
-from ok import Logger, TaskDisabledException, color_range_to_bound
-from src.task.BaseCombatTask import BaseCombatTask, CharRevivedException, white_color
+from ok import Logger, TaskDisabledException, WaitFailedException, color_range_to_bound
+from src.task.BaseCombatTask import BaseCombatTask, CharDeadException, CharRevivedException, white_color
+from src.task.BaseWWTask import RECHALLENGE_TEXT
 from src.task.WWOneTimeTask import WWOneTimeTask
 from ok import find_boxes_by_name
 from src.task.task_icons import task_icon
 
 logger = Logger.get_logger(__name__)
+
+
+class RealmRestartError(WaitFailedException):
+    """An unverified restart must bypass generic dialog and teleport recovery."""
 
 
 class FarmEchoTask(WWOneTimeTask, BaseCombatTask):
@@ -105,13 +110,20 @@ class FarmEchoTask(WWOneTimeTask, BaseCombatTask):
             if not self.teleport_to_boss_enabled():
                 return False
             return super().revive_action()
-        self.teleport_to_heal()
-        self.run_until(lambda: False, 's', 1, running=True)
-        self.teleport_to_nearest_boss()
-        self.sleep(0.5)
-        self.run_until(lambda: self.in_combat() or self.find_treasure_icon(), 'w', time_out=12, running=True,
-                       target=True)
-        self.execute_treasure_hunt()
+        try:
+            self.close_revive_popup()
+            self.teleport_to_heal()
+            self.run_until(lambda: False, 's', 1, running=True)
+            self.teleport_to_nearest_boss()
+            self.sleep(0.5)
+            self.run_until(lambda: self.in_combat() or self.find_treasure_icon(), 'w', time_out=12, running=True,
+                           target=True)
+            self.execute_treasure_hunt()
+        except TaskDisabledException:
+            raise
+        except Exception as error:
+            logger.error('Open-world boss recovery failed', error)
+            return False
         self.is_revived = True
         return True
 
@@ -126,6 +138,8 @@ class FarmEchoTask(WWOneTimeTask, BaseCombatTask):
             return self.do_run()
         except TaskDisabledException as e:
             pass
+        except RealmRestartError:
+            raise
         except Exception as e:
             logger.error('farm 4c error, try handle monthly card', e)
             # 有上限: 认不出的双按钮弹窗会被当成领奖弹窗关掉, 重进后又弹, 无限循环 (#1649)
@@ -161,13 +175,7 @@ class FarmEchoTask(WWOneTimeTask, BaseCombatTask):
                     self._just_entered_boss_realm = False
                 elif not self.in_combat():
                     if self._in_realm and not self.in_world():
-                        self.send_key('esc', after_sleep=0.5)
-                        self.wait_click_feature('claim_cancel_button_hcenter_vcenter', relative_x=2,
-                                                raise_if_not_found=True,
-                                                post_action=lambda: self.send_key('esc', after_sleep=1),
-                                                settle_time=1)
-                        self.wait_in_team_and_world(time_out=120)
-                        self.sleep(0.1)
+                        self.restart_in_realm()
                     else:
                         if self._has_treasure:
                             self.wait_until(
@@ -192,8 +200,6 @@ class FarmEchoTask(WWOneTimeTask, BaseCombatTask):
                 self.check_boss_name()
 
                 self.combat_once(wait_combat_time=5, raise_if_not_found=False)
-                if self.is_revived:
-                    continue
 
                 if self.pick_echo():
                     logger.info(f'farm echo on the face')
@@ -217,22 +223,23 @@ class FarmEchoTask(WWOneTimeTask, BaseCombatTask):
                         self.wait_until(self.in_combat, raise_if_not_found=False, time_out=5)
                     else:
                         self.wait_until(self.in_combat, raise_if_not_found=False, time_out=1)
-            except TaskDisabledException:
-                raise
             except CharRevivedException:
-                if not self.teleport_to_boss_enabled():
+                if not self.is_revived and not self.teleport_to_boss_enabled():
                     raise
                 recovery_retries += 1
                 if recovery_retries >= max_recovery_retries:
                     self.log_info(self.tr('farm 4c: exceeded recovery retries ({max_recovery_retries}), stop farming').format(max_recovery_retries=max_recovery_retries),
                                   notify=True)
                     return
-                self.log_info(self.tr('farm 4c: death recovered, teleport to boss again'))
                 count = round_start_count  # 死亡那一轮不计入刷取次数
-                self.is_revived = False
+                if self.is_revived:
+                    continue
+                self.log_info(self.tr('farm 4c: death recovered, teleport to boss again'))
                 self.realm_entry_at_heal_point = True  # 恢复后站在信标上; 走大世界进本时会被重置
                 self.teleport_to_configured_boss_and_prepare()
                 continue
+            except (TaskDisabledException, CharDeadException, RealmRestartError):
+                raise
             except Exception as e:
                 if self.should_reteleport_after_farm_exception():
                     self.log_error(self.tr('Farm failed after walking into boss combat, teleporting again'), e)
@@ -240,6 +247,37 @@ class FarmEchoTask(WWOneTimeTask, BaseCombatTask):
                     self.teleport_to_configured_boss_and_prepare()
                     continue
                 raise
+
+    def realm_restart_state(self, *, allow_realm=True):
+        if self.ocr(0.25, 0.48, 0.75, 0.63, match=re.compile(
+                r'重新[连連]接|reconnecting|network error', re.IGNORECASE)):
+            return None
+        if self.find_one('claim_cancel_button_hcenter_vcenter'):
+            # The same button edge also appears in unrelated two-button dialogs.
+            buttons = self.ocr(0.22, 0.56, 0.45, 0.70, match=RECHALLENGE_TEXT)
+            return buttons[0] if len(buttons) == 1 else None
+        if self.in_world():
+            return 'world'
+        if allow_realm and self.in_realm() and self.in_team()[0]:
+            return 'realm'
+
+    def restart_in_realm(self):
+        state = self.wait_until(self.realm_restart_state, time_out=30)
+        for _ in range(2):
+            if state != 'realm':
+                break
+            self.send_key('esc', after_sleep=0.5)
+            state = self.wait_until(lambda: self.realm_restart_state(allow_realm=False), time_out=10)
+            if not state:
+                # Recheck a fresh frame after a missed prompt or reconnect.
+                state = self.wait_until(self.realm_restart_state, time_out=30)
+        if not state or state in ('world', 'realm'):
+            raise RealmRestartError(self.tr('Could not verify the Rechallenge button. Stopped.'))
+        self.click(state, after_sleep=1)
+        try:
+            self.wait_in_team_and_world(time_out=120)
+        except WaitFailedException as exc:
+            raise RealmRestartError(self.tr('Rechallenge did not finish loading. Stopped.')) from exc
 
     def execute_treasure_hunt(self):
         if not self.in_combat() and self.find_treasure_icon() and self.walk_to_treasure_and_restart():
@@ -435,7 +473,7 @@ class FarmEchoTask(WWOneTimeTask, BaseCombatTask):
                 if self.walk_until_f(time_out=20, check_combat=True, running=True):
                     self.scroll_and_click_buttons()
                 self.wait_until(self.in_combat, raise_if_not_found=False, time_out=300)
-            if boss in ('Fenrico'):
+            if boss in ('Fenrico') and not self._in_realm:
                 while self.find_f_with_text():
                     self.sleep(1)
                     self.incr_drop(self.pick_echo())
@@ -470,16 +508,45 @@ class FarmEchoTask(WWOneTimeTask, BaseCombatTask):
                     self.wait_in_team_and_world(time_out=120)
                     self.sleep(2)
                     self.wait_until(self.in_combat, raise_if_not_found=False, time_out=10)
-            if boss in ('Nameless Explorer'):
+            if boss == 'Nameless Explorer':
                 # 无铭探索者无主动攻击欲望，重新挑战后需主动靠近触发战斗
                 self._handle_unnamed_explorer()
             if boss not in self.boss_list:
                 logger.warning(f'unknown boss profile {boss}, run as Other')
 
-    def _handle_unnamed_explorer(self):
-        """处理无铭探索者：重新挑战后主动靠近boss触发战斗。"""
+    def _explorer_state(self, *, after_restart=False):
         if self.in_combat():
+            return 'combat'
+        if not self.in_team()[0]:
+            return None
+        # The reward objective can remain visible after the F prompt disappears.
+        if self.find_treasure_icon() or self.ocr(
+                0, 0.22, 0.30, 0.32, match=re.compile(r'领取奖励|領取獎勵|Claim Rewards?', re.I)):
+            return None if after_restart else 'reward'
+        if self.is_boss() or self.ocr(
+                0.28, 0, 0.72, 0.085,
+                match=re.compile(r'无铭探索者|無銘探索者|Nameless Explorer|名もない探索者|이름없는 탐색자', re.I)):
+            return 'spawn'
+
+    def _handle_unnamed_explorer(self):
+        # The same profile also has an overworld encounter. Keep its map
+        # navigation separate from the F2 arena, including during loading.
+        if not self._in_realm and self.in_world():
+            self._approach_overworld_explorer()
             return
+        # Reaching a chest or pressing F does not restart the F2 challenge.
+        state = self._explorer_state() or self.wait_until(self._explorer_state, time_out=15)
+        if state == 'reward':
+            self.restart_in_realm()
+            state = self.wait_until(lambda: self._explorer_state(after_restart=True), time_out=30)
+        if state == 'combat':
+            return
+        # This boss can stay passive until approached. Never navigate the
+        # overworld map from the arena, even if the approach fails.
+        if state != 'spawn' or not self.run_until(self.in_combat, 'w', time_out=8, running=True, target=True):
+            raise RealmRestartError(self.tr('boss not found'))
+
+    def _approach_overworld_explorer(self):
         # 尝试走向宝箱图标并点击重新挑战
         if self.find_treasure_icon() or self.find_f_with_text():
             if self.walk_to_treasure_and_restart():

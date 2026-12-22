@@ -1108,8 +1108,8 @@ msgstr "폐기된 에코가 1000개 초과면 합성"
 msgid "Additional Tasks to Run After Daily Task"
 msgstr "일일 작업 후 실행할 추가 작업"
 
-msgid "Select optional tasks. Nightmare Nest runs before stamina farming to help complete the daily task; the other tasks run afterward."
-msgstr "선택 작업을 고르세요. 악몽 둥지는 일일 작업 완료를 돕기 위해 스태미나 파밍 전에 실행하고, 다른 작업은 그 후에 실행합니다."
+msgid "Nightmare Nest runs after stamina farming. If Tacet Suppression yielded rewards, daily rewards are claimed before Nightmare Nest."
+msgstr "악몽 둥지는 스태미나를 소모한 후 진행합니다. 무음 구역에서 보상을 획득했다면 악몽 둥지에 들어가기 전에 일일 보상을 받습니다."
 
 msgid "Teleport and Farm 4C Echo requires \"Teleport to Boss\" to be enabled in Farm Echo Task."
 msgstr "순간이동 후 코스트 4 에코 파밍을 실행하려면 에코 파밍 작업에서 \"보스로 순간이동\"을 활성화해야 합니다."
@@ -1871,6 +1871,18 @@ msgstr "다중 계정"
 msgid "Daily Activities"
 msgstr "일일 활동"
 
+#: src/task/CultivationTask.py
+msgid "Cultivation Resource Farm"
+msgstr "육성 재료 파밍"
+
+#: src/task/CultivationTask.py
+msgid "Farm Ascension and Skill Materials for the selected Guidebook cultivation target. Skill Materials allow 3 reward claims per week. Simplified Chinese, 16:9. Uses current Waveplates only."
+msgstr "솔라리스 가이드에서 선택한 육성 목표에 따라 공명자 돌파 재료와 스킬 강화 재료를 수집합니다. 스킬 강화 재료는 주당 3회만 보상을 받을 수 있습니다. 중국어 간체와 16:9를 지원합니다. 현재 보유한 스태미나만 사용합니다."
+#: src/task/CultivationTask.py
+msgid "Ascension Materials"
+msgstr "공명자 돌파 재료"
+msgid "Skill Materials"
+msgstr "스킬 강화 재료"
 msgid "Per-account Configuration"
 msgstr "계정별 설정"
 
@@ -1890,3 +1902,432 @@ msgstr "계정마다 작업을 따로 설정합니다. 끄면 기존 다중 계�
 
 msgid "Edit account order, enabled accounts, tasks and task settings."
 msgstr "계정 순서, 활성화 상태, 실행할 작업 및 작업 설정을 편집합니다."
+
+msgid "Rahai Blocks (Score Mode)"
+msgstr "라하이로 블록 (점수 모드)"
+
+msgid ""
+"Open the score board before starting. Keep the PC game in the foreground "
+"while the task plays."
+msgstr "시작 전에 점수 모드의 보드를 열고 실행 중에 PC 게임 창을 전면에 유지하세요."
+
+#: src/task/CultivationTask.py
+msgid "Combat exceeded {seconds} seconds. Stopped. Check the team and retry."
+msgstr "전투가 {seconds}초를 초과했습니다. 중단했습니다. 파티를 확인한 뒤 다시 시도하세요."
+
+#: src/task/CultivationTask.py
+msgid "Failed to read {label}. Stopped. Check the game screen and retry."
+msgstr "{label}을(를) 인식하지 못했습니다. 중단했습니다. 게임 화면을 확인한 뒤 다시 시도하세요."
+
+#: src/task/CultivationTask.py
+msgid "Cultivation target page did not open. Select a cultivation target in the Guidebook."
+msgstr "육성 목표 페이지가 열리지 않았습니다. 솔라리스 가이드에서 육성 목표를 선택하세요."
+
+#: src/task/CultivationTask.py
+msgid "Current Waveplates"
+msgstr "현재 스태미나"
+
+#: src/task/CultivationTask.py
+msgid "Remaining Waveplates on the result screen"
+msgstr "결과 화면의 남은 스태미나"
+
+#: src/task/CultivationTask.py
+msgid "{material} quantities"
+msgstr "{material} 수량"
+
+#: src/task/CultivationTask.py
+msgid "{material} quantities changed. Stopped. Run the task again."
+msgstr "{material} 수량이 변경되었습니다. 중단했습니다. 작업을 다시 실행하세요."
+
+#: src/task/CultivationTask.py
+msgid "Weekly claims left for Skill Materials not recognized. Stopped. Check the cultivation target."
+msgstr "스킬 강화 재료의 이번 주 남은 수령 횟수를 인식하지 못했습니다. 중단했습니다. 육성 목표를 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Material details"
+msgstr "육성 재료 상세"
+
+#: src/task/CultivationTask.py
+msgid "Material inventory does not match the cultivation page. Stopped. Check the cultivation target."
+msgstr "재료 보유량이 육성 페이지와 일치하지 않습니다. 중단했습니다. 육성 목표를 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Met"
+msgstr "충족"
+
+#: src/task/CultivationTask.py
+msgid "{count} missing"
+msgstr "{count}개 부족"
+
+#: src/task/CultivationTask.py
+msgid ", {count} weekly claims left"
+msgstr ", 이번 주 남은 수령 {count}회"
+
+#: src/task/CultivationTask.py
+msgid "{owned}/{required}, {state}"
+msgstr "{owned}/{required}, {state}"
+
+#: src/task/CultivationTask.py
+msgid "Material: {name}, owned {owned}, required {required}, {state}"
+msgstr "육성 재료: {name}, 보유 {owned}, 필요 {required}, {state}"
+
+#: src/task/CultivationTask.py
+msgid "{material} row is missing. Stopped. Check the cultivation target."
+msgstr "{material} 행이 사라졌습니다. 중단했습니다. 육성 목표를 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Team page did not open. Stopped. Check the selected challenge."
+msgstr "파티 편성 화면이 열리지 않았습니다. 중단했습니다. 선택한 도전을 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Echo pickup incomplete, continuing to claim materials: {error}"
+msgstr "에코 수집이 완료되지 않아 재료 수령을 계속합니다: {error}"
+
+#: src/task/CultivationTask.py
+msgid "Claim costs {cost} Waveplates, expected {expected}. Stopped."
+msgstr "수령 비용이 {cost}포인트이며 예상은 {expected}포인트입니다. 중단했습니다."
+
+#: src/task/CultivationTask.py
+msgid "Reward chest not found. Stopped. Make sure the battle has ended."
+msgstr "보상 상자를 찾지 못했습니다. 중단했습니다. 전투가 끝났는지 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Claim dialog did not open. Stopped. Check the reward chest."
+msgstr "보상 수령 확인창이 열리지 않았습니다. 중단했습니다. 보상 상자를 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Waveplates below {cost}. Claim cancelled."
+msgstr "스태미나가 {cost} 미만입니다. 수령을 취소했습니다."
+
+#: src/task/CultivationTask.py
+msgid "Claim result not confirmed. Stopped. Check the rewards before running again."
+msgstr "보상 수령 결과를 확인하지 못했습니다. 중단했습니다. 보상을 확인한 뒤 다시 실행하세요."
+
+#: src/task/CultivationTask.py
+msgid "Unexpected cultivation material count. Stopped. Check the cultivation target."
+msgstr "육성 목표 재료 수량이 비정상입니다. 중단했습니다. 육성 목표를 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Rewards not recognized. Stopped. Check the reward screen."
+msgstr "정산 보상을 인식하지 못했습니다. 중단했습니다. 보상 화면을 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Reward material inventory"
+msgstr "보상 재료 보유량"
+
+#: src/task/CultivationTask.py
+msgid "Reward slot 5 is {name}, not a target material. Stopped. Check the rewards."
+msgstr "정산 5번 칸이 {name}이며 목표 재료가 아닙니다. 중단했습니다. 보상을 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Unknown material in the reward inventory. Stopped. Check the rewards."
+msgstr "보상 재료 목록에 알 수 없는 재료가 있습니다. 중단했습니다. 보상을 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Reward inventory is lower than before the claim. Stopped. Check the materials."
+msgstr "보상 재료 보유량이 수령 전보다 적습니다. 중단했습니다. 재료를 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Target materials did not increase after the claim. Stopped. Check the rewards."
+msgstr "수령 후 목표 재료가 늘지 않았습니다. 중단했습니다. 보상을 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Result screen closed before restarting. Stopped."
+msgstr "재도전 전에 결과 화면이 사라졌습니다. 중단했습니다."
+
+#: src/task/CultivationTask.py
+msgid "Leaving the challenge timed out. Return to the open world manually."
+msgstr "도전에서 나가는 시간이 초과되었습니다. 수동으로 오픈 월드에 돌아가세요."
+
+#: src/task/CultivationTask.py
+msgid "{material} has 0 weekly claims left, skipped"
+msgstr "{material}의 이번 주 남은 수령 횟수가 0이므로 건너뜁니다"
+
+#: src/task/CultivationTask.py
+msgid "Stop Reason"
+msgstr "중단 사유"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation materials meet the target"
+msgstr "육성 재료가 목표를 충족했습니다"
+
+#: src/task/CultivationTask.py
+msgid "Skill Materials have 0 weekly claims left"
+msgstr "스킬 강화 재료의 이번 주 남은 수령 횟수가 0입니다"
+
+#: src/task/CultivationTask.py
+msgid "Waveplate budget from the task start is used up"
+msgstr "작업 시작 시점의 스태미나 예산을 모두 사용했습니다"
+
+#: src/task/CultivationTask.py
+msgid "Waveplates below {cost}"
+msgstr "스태미나가 {cost} 미만입니다"
+
+#: src/task/CultivationTask.py
+msgid "No material row enabled"
+msgstr "활성화된 재료 행이 없습니다"
+
+#: src/task/CultivationTask.py
+msgid "Challenge not completed, attempt {attempt}: {error}"
+msgstr "도전 미완료, {attempt}번째 시도: {error}"
+
+#: src/task/CultivationTask.py
+msgid "Challenge failed 2 times in a row. Stopped. Check the team."
+msgstr "도전이 2회 연속 실패했습니다. 중단했습니다. 파티를 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Cultivation target or inventory changed after a failed challenge. Stopped."
+msgstr "도전 실패 후 육성 목표 또는 보유량이 변경되었습니다. 중단했습니다."
+
+#: src/task/CultivationTask.py
+msgid "Remaining Waveplates after the claim not confirmed. Stopped. Check the rewards."
+msgstr "수령 후 남은 스태미나를 확인하지 못했습니다. 중단했습니다. 보상을 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "{material} weekly claims used up, row finished"
+msgstr "{material}의 이번 주 수령 횟수를 모두 사용해 이 행을 마칩니다"
+
+#: src/task/CultivationTask.py
+msgid "This task supports Simplified Chinese and 16:9 only. Adjust and retry."
+msgstr "이 작업은 중국어 간체와 16:9만 지원합니다. 설정을 조정한 뒤 다시 시도하세요."
+
+#: src/task/CultivationTask.py
+msgid "Failed to return to the open world. Exit manually: {error}"
+msgstr "오픈 월드로 돌아가지 못했습니다. 수동으로 나가세요: {error}"
+
+#: src/task/CultivationTask.py
+msgid "Echo Set Tacet Suppression"
+msgstr "에코 세트 무음 구역"
+
+#: src/task/CultivationTask.py
+msgid "Echo Set Nightmare Nest"
+msgstr "에코 세트 악몽 둥지"
+
+#: src/task/CultivationTask.py
+msgid "Spend Waveplates on the echo set Tacet Suppression once no material row needs them."
+msgstr "재료 행에 결정 파편이 더 필요 없으면 남은 양으로 에코 세트 무음 구역을 파밍합니다."
+
+#: src/task/CultivationTask.py
+msgid "Clear the echo set Nightmare Nest. Costs no Waveplates."
+msgstr "에코 세트 악몽 둥지를 정리합니다. 결정 파편을 소모하지 않습니다."
+
+#: src/task/CultivationTask.py
+msgid "Cultivation Target"
+msgstr "육성 목표"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation Target follows the Guidebook cultivation target and the Cultivation Resource Farm task settings (Simplified Chinese, 16:9)."
+msgstr "육성 목표는 가이드북의 육성 목표와 「육성 재료 파밍」 작업 설정을 따릅니다(중국어 간체, 16:9)."
+
+#: src/task/CultivationTask.py
+msgid "CultivationTask Failed"
+msgstr "육성 재료 파밍 실패"
+
+#: src/task/CultivationTask.py
+msgid "Echo set row disappeared. Stopped. Check the cultivation target."
+msgstr "에코 세트 행이 사라졌습니다. 중지했습니다. 육성 목표를 확인하세요."
+
+#: src/task/CultivationTask.py
+msgid "Farm echo set Nightmare Nest {name} ({defeated}/{total})"
+msgstr "에코 세트 악몽 둥지 {name} 파밍 ({defeated}/{total})"
+
+#: src/task/CultivationTask.py
+msgid "Farm echo set Tacet Suppression {name}"
+msgstr "에코 세트 무음 구역 {name} 파밍"
+
+#: src/task/CultivationTask.py
+msgid "Farm the selected Guidebook cultivation target: Ascension and Skill Materials first, then the echo set Tacet Suppression with the remaining Waveplates. The echo set Nightmare Nest is always farmed. Simplified Chinese, 16:9."
+msgstr "가이드북 육성 목표를 파밍합니다. 돌파 재료와 스킬 재료를 먼저 파밍하고, 남은 결정 파편으로 에코 세트 무음 구역을 파밍합니다. 에코 세트 악몽 둥지는 항상 파밍합니다. 중국어 간체, 16:9."
+
+#: src/task/CultivationTask.py
+msgid "Nightmare Nest"
+msgstr "악몽 둥지"
+
+#: src/task/CultivationTask.py
+msgid "No Resonator material rows on the cultivation page"
+msgstr "육성 페이지에 공명자 재료 행이 없습니다"
+
+#: src/task/CultivationTask.py
+msgid "No echo set Nightmare Nest on the cultivation page"
+msgstr "육성 페이지에 에코 세트 악몽 둥지가 없습니다"
+
+#: src/task/CultivationTask.py
+msgid "No echo set Tacet Suppression on the cultivation page"
+msgstr "육성 페이지에 에코 세트 무음 구역이 없습니다"
+
+#: src/task/CultivationTask.py
+msgid "Waveplates used on echo set Tacet Suppression"
+msgstr "결정 파편을 에코 세트 무음 구역에 사용했습니다"
+
+#: src/task/CultivationTask.py
+msgid "{name} already cleared ({defeated}/{total})"
+msgstr "{name} 이미 정리됨 ({defeated}/{total})"
+
+msgid "Timed out on the game login screen."
+msgstr "게임 로그인 화면에서 대기 시간이 초과되었습니다."
+
+msgid "Use Echo Box for Daily Echo"
+msgstr "에코 상자로 일일 임무용 에코 획득"
+
+msgid ""
+"When needed, use an Echo box from the Bag to obtain an Echo and complete "
+"daily activities."
+msgstr "필요할 때 가방의 에코 상자를 사용해 에코를 획득하고 일일 임무를 완료합니다."
+
+#: src/task/EchoBoxMixin.py
+msgid "Echo box skipped: unsupported game language."
+msgstr "지원하지 않는 게임 언어이므로 에코 상자 사용을 건너뜁니다."
+
+#: src/task/EchoBoxMixin.py
+msgid "Looking for an Echo box on the current page"
+msgstr "현재 페이지에서 에코 상자 찾는 중"
+
+#: src/task/EchoBoxMixin.py
+msgid "No Echo boxes found on the current page."
+msgstr "현재 페이지에서 에코 상자를 찾지 못했습니다."
+
+#: src/task/EchoBoxMixin.py
+msgid "Used one Echo box and verified its consumption."
+msgstr "에코 상자 1개를 사용하고 소모를 확인했습니다."
+
+#: src/task/EchoBoxMixin.py
+msgid "Opening the Bag and locating the Special tab"
+msgstr "배낭을 열고 특수 탭 찾는 중"
+
+#: src/task/EchoBoxMixin.py
+msgid "Scrolling the Bag category sidebar"
+msgstr "배낭 분류 목록 스크롤 중"
+
+#: src/task/EchoBoxMixin.py
+msgid "Could not find the Special tab in the Bag."
+msgstr "배낭에서 특수 탭을 찾지 못했습니다."
+
+#: src/task/EchoBoxMixin.py
+msgid "Reading the item name and quantity"
+msgstr "아이템 이름과 수량 인식 중"
+
+#: src/task/EchoBoxMixin.py
+msgid ""
+"Echo box result is uncertain. Check the Bag before running again; no retry "
+"was sent."
+msgstr "에코 상자 사용 결과를 확인할 수 없습니다. 재시도하지 않았습니다. 다시 실행하기 전에 배낭을 확인하세요."
+
+#: src/task/EchoBoxMixin.py
+msgid "Could not reliably read the item name and quantity. No box was used."
+msgstr "아이템 이름과 수량을 정확히 인식하지 못해 상자를 사용하지 않았습니다."
+
+#: src/task/EchoBoxMixin.py
+msgid "Could not uniquely locate an Echo box button."
+msgstr "에코 상자 버튼을 명확하게 식별하지 못했습니다."
+
+#: src/task/EchoBoxMixin.py
+msgid "Using one Echo box"
+msgstr "에코 상자 1개 사용 중"
+
+#: src/task/EchoBoxMixin.py
+msgid "Keep the game in the foreground while scrolling the Bag categories."
+msgstr "배낭 분류 목록을 스크롤할 때는 게임을 전면에 유지하세요."
+
+#: src/task/DailyTask.py
+msgid "Checking daily activity after claiming rewards"
+msgstr "보상 수령 후 일일 활동도 확인 중"
+
+#: src/task/DailyTask.py
+msgid "Could not read daily activity. No Echo box was used."
+msgstr "일일 활동도를 정확히 인식하지 못해 에코 상자를 사용하지 않았습니다."
+
+#: src/task/DailyTask.py
+msgid "Claiming daily rewards after using one Echo box"
+msgstr "에코 상자 1개 사용 후 일일 보상 수령 중"
+
+#: src/task/DailyTask.py
+msgid "Echo box daily completion failed; continuing daily tasks: {error}"
+msgstr "에코 상자로 일일 활동을 보충하지 못했습니다. 일일 작업을 계속합니다: {error}"
+
+#: src/task/DailyTask.py
+msgid "Could not return to the open world after the Echo box step: {error}"
+msgstr "에코 상자 단계 후 오픈 월드로 돌아가지 못했습니다: {error}"
+
+#: src/task/DailyTask.py
+msgid "Cultivation Target requires Simplified Chinese; farming Tacet Suppression instead."
+msgstr "육성 목표는 중국어 간체에서만 지원됩니다. 대신 무음 구역을 파밍합니다."
+
+msgid "🎁 4.0 Livestream Code Redemption"
+msgstr "🎁 4.0 방송 교환 코드"
+
+msgid "Redeem the 4.0 livestream codes NEWFEDERATION, CHAPTEROFTHEYEAR and MECHREADY and claim the mail rewards. The Daily Task also runs this once per account until the codes expire."
+msgstr "4.0 방송 교환 코드 NEWFEDERATION, CHAPTEROFTHEYEAR, MECHREADY를 교환하고 우편 보상을 수령합니다. 코드가 만료되기 전까지 일일 작업도 계정마다 한 번 실행합니다."
+
+msgid "Code redemption failed"
+msgstr "교환 코드 교환 실패"
+
+msgid "Redemption codes have expired"
+msgstr "교환 코드가 만료되었습니다"
+
+msgid "Redeem codes: {results}"
+msgstr "교환 결과: {results}"
+
+msgid "Redemption code dialog did not open"
+msgstr "교환 코드 창이 열리지 않았습니다"
+
+msgid "Cloud Game"
+msgstr "클라우드 게임"
+
+msgid "Compat Mode"
+msgstr "호환 모드"
+
+msgid "Screen Resolution"
+msgstr "화면 해상도"
+
+msgid ""
+"Limit cloud ESC presses to 5 per 10 seconds and 3 per 15 seconds while "
+"returning to the main screen."
+msgstr "클라우드에서 ESC 입력을 10초당 최대 5회, 메인 화면 복귀 시 15초당 최대 3회로 제한합니다."
+
+msgid "Browser viewport size. Restart OK-WW to apply."
+msgstr "브라우저 표시 영역 크기입니다. OK-WW를 다시 시작하면 적용됩니다."
+
+msgid "Cloud ESC rate limit reached. Waiting before retrying."
+msgstr "클라우드 ESC 입력 한도에 도달했습니다. 잠시 후 다시 시도합니다."
+
+msgid "Nightmare Nest retry limit reached. Skipping this nest for this run."
+msgstr "악몽의 둥지 재시도 횟수를 초과했습니다. 이번에는 이 둥지를 건너뜁니다."
+
+msgid "Enable Cloud Game"
+msgstr "클라우드 게임 사용"
+
+msgid "Turn off to remove the browser from the device list. Restart OK-WW to apply."
+msgstr "끄면 기기 목록에서 브라우저가 사라집니다. 변경 사항을 적용하려면 OK-WW를 다시 시작하세요."
+
+msgid "Alternate Substats"
+msgstr "대체 부옵션"
+
+msgid "Optional second group. Either group must meet the same rules on its own."
+msgstr "선택 사항인 두 번째 그룹입니다. 두 그룹 중 하나가 같은 조건을 단독으로 충족하면 보관합니다."
+
+msgid "The map opened instead of the challenge. Check the cultivation target."
+msgstr "도전 화면 대신 지도가 열렸습니다. 육성 목표를 확인하세요."
+
+msgid "Battle Pass page not detected. Skipping rewards."
+msgstr "선약 방송국 화면을 확인할 수 없어 보상 수령을 건너뜁니다."
+
+msgid "Daily tasks finished. Battle Pass rewards skipped because the page was not detected."
+msgstr "일일 임무가 끝났습니다. 선약 방송국 화면을 확인할 수 없어 보상 수령을 건너뛰었습니다."
+
+msgid "Could not verify the Rechallenge button. Stopped."
+msgstr "재도전 버튼을 확인할 수 없어 중지했습니다."
+
+msgid "Rechallenge did not finish loading. Stopped."
+msgstr "재도전 로딩이 완료되지 않아 중지했습니다."
+
+msgid "Hide System Cursor"
+msgstr "시스템 커서 숨기기"
+
+msgid "Middle Click Without Moving"
+msgstr "커서를 움직이지 않고 가운데 버튼 클릭"
+
+msgid "Hide the pointer over the cloud game until you switch devices or disable this option."
+msgstr "클라우드 게임 화면에서 커서를 숨깁니다. 기기를 전환하거나 이 옵션을 끄면 커서가 다시 표시됩니다."
+
+msgid "Keep the pointer in place when centering the camera in cloud games."
+msgstr "클라우드 게임에서 카메라를 정면으로 돌릴 때 커서 위치를 유지합니다."

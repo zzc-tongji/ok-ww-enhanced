@@ -14,3 +14,7 @@ profiles:
     use_pythonw: true
     pip_args: "--no-deps"
     show_add_defender: true
+    update: # the full zip, from GitHub releases
+      sources:
+        - type: github
+          repo: "zzc-tongji/ok-ww-enhanced"

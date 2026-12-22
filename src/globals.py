@@ -13,21 +13,33 @@ class Globals:
         self._yolo_model = None
         self.mini_map_arrow = None
         self.logged_in = False
+        # DeviceManager shares this browser config and reads it when creating capture.
+        if og.config.get('browser'):
+            from src.cloud_compat import apply_browser_settings
+            apply_browser_settings(og.config['browser'])
+            if og.config['browser']:
+                from src.cloud_window import monitor_cloud_window
+                monitor_cloud_window(exit_event)
+                from src.cloud_input import monitor_cloud_cursor
+                monitor_cloud_cursor(exit_event)
 
     @property
     def yolo_model(self):
         if self._yolo_model is None:
             weights = get_path_relative_to_exe(os.path.join("assets", "echo_model", "echo.onnx"))
-            if og.config.get("ocr").get("params").get("use_openvino"):
+            if not og.config.get("ocr").get("params").get("use_openvino"):
+                try:
+                    from src.OnnxYolo8Detect import OnnxYolo8Detect
+                except ImportError as e:
+                    # onnxruntime is not in requirements.txt; fall back to OpenVINO.
+                    logger.warning(f"yolo_model onnxruntime unavailable ({e}), using OpenVINO")
+                else:
+                    logger.info("yolo_model Using OnnxYolo8Detect")
+                    self._yolo_model = OnnxYolo8Detect(weights=weights)
+            if self._yolo_model is None:
                 logger.info("yolo_model Using OpenVinoYolo8Detect")
                 from src.OpenVinoYolo8Detect import OpenVinoYolo8Detect
-                self._yolo_model = OpenVinoYolo8Detect(
-                    weights=weights)
-            else:
-                logger.info("yolo_model Using OnnxYolo8Detect")
-                from src.OnnxYolo8Detect import OnnxYolo8Detect
-                self._yolo_model = OnnxYolo8Detect(
-                    weights=weights)
+                self._yolo_model = OpenVinoYolo8Detect(weights=weights)
         return self._yolo_model
 
     def yolo_detect(self, image, threshold=0.6, label=-1):

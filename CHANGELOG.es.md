@@ -2,6 +2,168 @@
 
 El historial comienza en v3.0.0.
 
+## v3.8.38 (2026-12-22)
+- Al obtener Ecos del Explorador sin nombre en el desafío de F2, la tarea confirma el reintento y espera a que aparezca el jefe antes de acercarse. Si la arena sigue vacía, se detiene.
+- En el navegador del juego en la nube se oculta el cursor sobre el juego y ya no se mueve al centrar la cámara. Puedes desactivar cada opción por separado en los ajustes del juego en la nube.
+- Se añadió un módulo para transferir la configuración local con copias de seguridad. Exportar e importar los datos de inicio de sesión del navegador requiere permisos independientes. Aún no hay un botón en la interfaz.
+
+## v3.8.37 (2026-12-21)
+- La ventana del navegador del juego en la nube se ajusta una vez para compensar los bordes y la barra de herramientas. Después puedes cambiar su tamaño manualmente.
+- En el navegador, las tareas diarias comprueban el título y el nivel del pase de batalla para evitar que la barra de experiencia impida recoger las recompensas.
+- Al obtener materiales de Resonadores en chino simplificado, si no se pueden leer los detalles de la recompensa, se comprueban las existencias en la página de objetivos de desarrollo. La tarea se detiene si no se puede confirmar el aumento.
+
+## v3.8.36 (2026-12-20)
+- Al cambiar el atributo principal de los Ecos en el juego en chino simplificado, OK-WW distingue la probabilidad de crítico del daño crítico y se detiene si no puede verificar la selección.
+- En el navegador, las tareas diarias abren el pase de batalla desde el terminal y omiten la recogida de recompensas si no se puede verificar la página.
+
+## v3.8.35 (2026-12-19)
+- Al iniciar en la nube se comprueba el tamaño de la página aunque la ventana sea más pequeña. En PC se busca un proceso o una ventana del juego antes de volver a iniciarlo.
+- La obtención de materiales sigue la fila seleccionada, comprueba los intentos semanales y se detiene si se abre el mapa en lugar del desafío.
+- La mejora de Ecos admite un segundo grupo opcional de atributos secundarios. Basta con que un grupo cumpla los requisitos por sí solo. Se conserva la configuración anterior.
+- Las tareas diarias avisan si se omite la recogida de recompensas porque no se detectó la página del pase de batalla.
+- Al obtener Ecos de coste 4, se espera durante reconexiones breves y se comprueban la instancia y el botón de repetir el desafío antes de reintentar.
+
+## v3.8.34 (2026-12-18)
+- Tras revivir, OK-WW espera a volver al mundo abierto antes de buscar un punto de teletransporte para curarse. Si el mapa no se abre, vuelve a intentarlo una vez desde la guía.
+- En los nidos de pesadilla se limitan los combates repetidos tras la recogida, los teletransportes de regreso y las visitas sin progreso. Al alcanzar el límite, se omite ese nido durante el resto de la sesión.
+- Si desaparece la ventana de PC seleccionada y no hay dispositivos conectados, se mantiene la selección de PC. Para ocultar el navegador, desactiva «Activar el juego en la nube» en los ajustes del juego en la nube y reinicia OK-WW.
+- Si el juego está en chino tradicional, el inicio de sesión automático ahora reconoce «點擊連線» incluso cuando el OCR lo convierte en «点击联线».
+
+## v3.8.33 (2026-12-18)
+- Tras revivir, OK-WW espera a volver al mundo abierto antes de buscar un punto de teletransporte para curarse. Si el mapa no se abre, vuelve a intentarlo una vez desde la guía.
+- En los nidos de pesadilla se limitan los combates repetidos tras la recogida, los teletransportes de regreso y las visitas sin progreso. Al alcanzar el límite, se omite ese nido durante el resto de la sesión.
+- Si desaparece la ventana de PC seleccionada y no hay dispositivos conectados, se mantiene la selección de PC. Para ocultar el navegador, desactiva «Activar el juego en la nube» en los ajustes del juego en la nube y reinicia OK-WW.
+- Si el juego está en chino tradicional, el inicio de sesión automático ahora reconoce «點擊連線» incluso cuando el OCR lo convierte en «点击联线».
+
+## v3.8.32 (2026-12-18)
+- Si el juego está en chino tradicional, el inicio de sesión automático ahora reconoce «點擊連線» incluso cuando el OCR lo convierte en «点击联线».
+
+## v3.8.31 (2026-12-16)
+- Se añadieron instaladores sin conexión que terminan en `-http-update.exe`. Se actualizan con paquetes ZIP sin Git ni pip. Los instaladores originales siguen disponibles.
+- Los paquetes portátiles incluyen `ok-ww.exe` y `ok-ww.cmd`. Si actualizas una versión que solo tenía el CMD, ejecútalo una vez para añadir el EXE.
+- El juego en la nube desde el navegador admite 1080p, 900p y 720p. El modo de compatibilidad opcional limita las pulsaciones repetidas de Esc al salir de los menús.
+- Al cambiar de cuenta, se comprueba el aviso de conexión antes de hacer clic y se cierran las ventanas del pase mensual y de recompensas que pueden impedir el cierre de sesión.
+
+## v3.8.30 (2026-12-13)
+- Se actualizó ok-script a 3.0.27b2. En una sesión secundaria de Windows el juego ya no se trae al frente cada medio segundo; solo pasa al frente cuando una tarea hace clic o pulsa una tecla, así que puedes usar la ventana de OK-WW mientras espera disparadores u observa la pantalla.
+
+## v3.8.29 (2026-12-13)
+- Selección de jefes semanales y Desafío de Forja: tras el primer desplazamiento de la lista de la Guía, se confirma la fila objetivo antes de pulsar, por lo que ya no se elige por error una fila más abajo (como la quinta) (#1894, #1895).
+- Canje de códigos de la transmisión: espera 3 segundos entre códigos, por lo que el segundo y el tercero ya no se envían seguidos (#1929).
+- Tarea diaria multicuenta: en una sesión secundaria de Windows ya no busca la ventana de inicio de sesión en tu propio escritorio y deja que el paso de inicio de sesión normal entre en la cuenta, por lo que ya no se detiene tras cambiar de cuenta. Si falla el clic en una cuenta de la lista, la selecciona con las teclas de flecha (#1921).
+
+## v3.8.28 (2026-12-12)
+- Nueva tarea «Canje de códigos de la transmisión 4.0» (aparece en segundo lugar hasta que los códigos caducan el 2026-12-14 00:00 UTC+8): canjea NEWFEDERATION, CHAPTEROFTHEYEAR y MECHREADY en Terminal > Ajustes > Otros ajustes > Cuenta y recoge las recompensas del correo. La tarea diaria y la tarea diaria multicuenta con configuración por cuenta la ejecutan una vez por cuenta (según el UID) y lo recuerdan; al ejecutar la tarea directamente siempre se canjea.
+- Se actualizó ok-script a 3.0.27b1. El juego en la nube ahora controla Chrome o Edge mediante el protocolo DevTools, por lo que ya no se instalan Playwright ni su entorno Node.js, y se prefiere Chrome a Edge (#1905).
+- Paquete más pequeño: OpenCV y OpenVINO usan ahora versiones mínimas con solo los módulos que necesita ok-ww.
+- Bloques de Rahai: vuelve a pulsar la ventana de recompensa (hasta 4 veces) mientras siga visible, en lugar de fallar tras un clic (#1893).
+
+## v3.8.26 (2026-12-11)
+- Se actualizó ok-script a 3.0.26. Al cerrar ok-ww, ahora solo se cierra la sesión secundaria de Windows si la inició ok-ww, por lo que ya no termina una sesión secundaria compartida con OK-Manager ni el juego que se ejecuta en ella. Las etiquetas de pestañas que no caben, como las pestañas de filtro de tareas en inglés, ahora se acortan con puntos suspensivos y muestran el nombre completo al pasar el ratón, en lugar de cortarse.
+- README y documentación: se recomienda OK-Manager para descargar y gestionar ok-ww, y se muestra un recorrido animado de la interfaz actual.
+
+## v3.8.25 (2026-12-10)
+- Se actualizó ok-script a 3.0.24. Las comprobaciones de posprocesamiento del controlador de GPU ahora omiten las sesiones RDP y se ejecutan de forma asíncrona, y se corrigió una condición de carrera en el respaldo de captura WGC al cambiar de clase de ventana.
+- Tareas diarias: sale correctamente de un dominio tras volver a iniciar sesión antes de abrir la página diaria, evitando fallos cuando el reinicio de sesión deja al personaje dentro de un dominio.
+- OCR de tiempo de reutilización de habilidades: recurre a un umbral para texto tenue cuando los dígitos de reutilización no se pueden leer, y corrige la relectura cruzada entre ranuras durante ese respaldo.
+
+## v3.8.24 (2026-12-09)
+- 3.8 GalGame: reintenta entrar en el viaje hasta 3 veces hasta salir del vestíbulo del evento, evitando clics repetidos en las páginas de recompensas y falsos errores de regreso al vestíbulo cuando un clic no se registra.
+- Farmeo de Ecos 4C: omite la teletransportación al jefe de mundo abierto para Fenrico al farmear dentro de un dominio para que los reinicios continuos funcionen normalmente.
+- Objetivo de cultivo: omite las filas ausentes o ya completadas de Materiales de habilidad en lugar de detenerse cuando la fila o los intentos semanales no aparecen.
+- Detección YOLO de Ecos: recurre a OpenVINO con una advertencia cuando `onnxruntime` no está disponible con `use_openvino` desactivado, y ajusta las opciones de sesión de DirectML y el preprocesamiento float32 en `OnnxYolo8Detect`.
+
+## v3.8.21 (2026-12-07)
+- Se actualizó ok-script a 3.0.19. Los registros exportados ahora se limitan al último día y a 20 MB, y la escritura de registros se ejecuta fuera de los hilos que la invocan.
+- Se corrigió el reenfoque de enemigos para esperar brevemente tras pulsar el bloqueo y comprobar un fotograma nuevo antes de reintentar, evitando alternar repetidamente entre bloquear y desbloquear y la recursión de comprobación del pase mensual.
+- Se corrigió el OCR del tiempo de reutilización de habilidades cuando el texto detectado cruza los límites entre las ranuras de Habilidad de Resonancia, Eco y Liberación de Resonancia.
+
+## v3.8.20 (2026-12-04)
+- Se actualizó ok-script a 3.0.18. Las sesiones secundarias de Windows ahora admiten inicio de sesión sin contraseña, usan entrada Pynput y mantienen la ventana del juego en primer plano.
+- Se mejoraron los diálogos de descripción de tareas con un mejor diseño, desplazamiento para textos largos y formato de texto enriquecido y enlaces adaptados al tema.
+
+## v3.8.19 (2026-12-01)
+- El farmeo de Ecos en el mundo abierto se reanuda cuando revive el equipo. El diálogo automático deja abierto el aviso de reanimación para que la tarea pueda gestionarlo.
+- La Tarea Diaria reconoce valores de actividad superiores a 100. Si seleccionas Objetivo de mejora y la aplicación está en un idioma distinto del chino simplificado, se usará Supresión Tácita.
+- La configuración de varias cuentas abre el panel de cuentas desde la pantalla de título del juego.
+- Se corrigió un error que confundía el correo del juego con el aviso de la tarjeta mensual.
+- Se actualizó ok-script a 3.0.17. Se corrigió un fallo que a veces impedía mostrar la superposición, se evitó abrir sesiones secundarias de Windows dentro de otras y se mantiene el tamaño de ventana indicado por `--resize` durante toda la ejecución.
+
+## v3.8.18 (2026-11-27)
+- Tareas diarias: se añadió la opción «Usar cajas de Eco para las actividades diarias» (desactivada por defecto) para usar una caja de Eco de la mochila cuando la actividad diaria siga por debajo de 100 y luego reclamar las recompensas diarias (compatible con interfaces en chino simplificado, chino tradicional e inglés).
+- Combate automático: se corrigieron bloqueos al cambiar tras el estado de sueño de Lily, cambios de vuelta a una Lily dormida al terminar el combate, el manejo de ambas formas de ataque cargado y casos límite de picos de Concierto o comprobaciones de combate obsoletas al cambiar de personaje.
+- «3.8 拉海洛方块·逆转»: se limitó la búsqueda de jugadas en fases de cuatro bandejas con un tope de 3 segundos para evitar que se quede colgada al elegir movimiento.
+
+## v3.8.17 (2026-11-27)
+- Sesión secundaria: se corrigió que la vista del juego tapara ventanas emergentes y descripciones, las reconexiones son más fiables y el juego se silencia cuando la ventana está en segundo plano (ok-script 3.0.15b2).
+
+## v3.8.16 (2026-11-26)
+- Nueva opción: ejecutar el juego de PC en una sesión secundaria de Windows, para que las tareas nunca muevan tu propio ratón ni teclado (ok-script 3.0.15b1, beta).
+- Los instaladores y los archivos portátiles ocupan menos.
+
+## v3.8.15 (2026-11-25)
+- Se corrigieron los errores repetidos de OCR y se restauró la conversión a chino simplificado al usar la interfaz en chino tradicional.
+- Las ejecuciones programadas se cierran si se agota el tiempo de inicio de sesión. Tras revivir, se espera más a que termine el viaje a la baliza.
+- El farmeo de dominios puede volver a entrar desde la guía si, al repetir el desafío, no aparece el aviso para iniciar la siguiente ronda.
+- El combate automático lee con mayor precisión el medidor de Concierto y reduce las esperas al intentar usar habilidades y los cambios entre personajes de apoyo. Se corrigió un cambio adicional después de la habilidad de resonancia de Suisui.
+- El combate automático tiene en cuenta la duración del sueño de Lily al elegir a quién cambiar y conserva las asignaciones personalizadas de los botones del ratón al detectar atajos con OCR.
+
+## v3.8.14 (2026-11-24)
+
+- Juego en la nube: los fotogramas se leen directamente del vídeo del juego en lugar de capturar la ventana del navegador, así que la captura sigue funcionando con el navegador minimizado (ok-script 3.0.13).
+- Juego en la nube: tras un fallo al abrir el navegador, volver a iniciar funciona sin reiniciar ok-ww (ok-script 3.0.12).
+- Cuando una tarea se detiene por un error, la captura se guarda aunque el error ocurra justo después de una espera, en `screenshots/error/` con un nombre como `error_DailyTask_CannotFindException` (ok-script 3.0.11).
+- «3.8 拉海洛方块·逆转» ya no guarda una captura cada vez que falla la vista previa de colocación; sigue reintentando y registra una advertencia.
+
+## v3.8.13 (2026-11-23)
+
+- «3.8 拉海洛方块·逆转»: ya no se detiene cuando una fase elimina más bloques de los previstos (bloques explosivos y averiados).
+- «3.8 拉海洛方块·逆转»: cierra las explicaciones de mecánicas que aparecen sobre el tablero en las nuevas fases y reconoce tableros con cuatro bandejas de piezas.
+- «3.8 拉海洛方块·逆转»: reconoce el tablero aunque su borde superior esté unos píxeles más arriba o más abajo.
+
+## v3.8.12 (2026-11-22)
+
+- La tarea diaria vuelve a estar al principio de la lista de tareas.
+- La documentación de la línea de comandos ahora inicia las tareas por nombre de clase (por ejemplo, `-t DailyTask -e`) en lugar de por posición en la lista, e incluye los nombres de clase de las tareas habituales.
+
+## v3.8.11 (2026-11-22)
+
+- Publica los cambios de v3.8.10 indicados abajo; la compilación v3.8.10 no se publicó. Sin otros cambios visibles para el usuario.
+
+## v3.8.10 (2026-11-22)
+
+- Se añadió la tarea manual “Farmeo de recursos de mejora”, que sigue el objetivo de mejora de la Guía: limpia el Nido de Pesadilla del set de ecos (sin gastar Ondaplacas), farmea primero los materiales de ascensión y de habilidad del resonador (respetando los 3 cobros semanales de materiales de habilidad) y luego gasta las Ondaplacas restantes en la Supresión Tacet del set de ecos. Solo admite la interfaz del juego en chino simplificado a 16:9.
+- Se añadió “Objetivo de mejora” a la opción “Qué farmear” de “📅 Tarea diaria”; farmea con los ajustes de la tarea Farmeo de recursos de mejora.
+- Se añadió un botón Exportar registros a la pestaña de registro (ok-script 3.0.10).
+
+## v3.8.9 (2026-11-20)
+
+- Se corrigió que la tarea «3.8 GalGame» se atascara en otros tutoriales iniciales, incluido el aviso de guardado («点击【档案存储】»), las ventanas de ayuda de varias páginas («疲劳») y el tutorial de encargos especiales que aparece al cambiar de pestaña en la agenda.
+
+## v3.8.8 (2026-11-20)
+
+- Se corrigió que la tarea «3.8 GalGame» se atascara en el tutorial inicial de descanso de la agenda («执行【休息】类行为后，会【减少】疲劳») y ahora cierra la pantalla de gestión de guardados («档案管理») si bloquea la apertura de las páginas de recompensas del evento.
+
+## v3.8.7 (2026-11-20)
+
+- Se corrigió el fallo de la tarea «3.8 GalGame» al abrir o volver desde las páginas de recompensas del evento durante las transiciones de menú.
+- Se actualizó la tarea diaria para ejecutar el Nido de Pesadilla después de gastar resistencia, reclamando primero las recompensas diarias si se obtuvieron recompensas de Supresión Tácita.
+- Se mejoró Supresión Tácita para reanudar el combate cuando la recompensa aún no está disponible durante una pelea activa, y para localizar el botón Reintentar mediante reconocimiento de texto con posición de respaldo.
+
+## v3.8.6 (2026-11-20)
+
+- Se añadió la tarea «3.8 GalGame» a Actividades diarias para el cliente en chino simplificado. Iníciala desde la página del evento «第二索拉：未名之梦» para avanzar el semestre y reclamar las recompensas disponibles.
+
+## v3.8.5 (2026-11-20)
+
+- Se añadió la tarea «3.8 拉海洛方块·逆转» al inicio de Actividades diarias para el cliente de Windows en chino simplificado. Abre la lista de niveles del evento y mantén el juego en primer plano. La tarea intenta superar las dificultades desbloqueadas y pendientes, y vuelve a la lista después de cada victoria.
+- Compatible con tableros de dos y tres bandejas, incluida la fase de 4500 puntos con bloques grises fijos en las esquinas. La tarea comprueba la vista previa antes de soltar cada pieza.
+- Se corrigió la interrupción del teletransporte de recuperación cuando se superponen los iconos del mapa. Si el punto más cercano está bloqueado, la tarea prueba otros puntos cercanos.
+
+## v3.8.5-beta.2 (2026-11-18)
+
+- Versión de mantenimiento: se actualizó la generación de notas de lanzamiento en GitHub; sin cambios adicionales para el usuario.
+
 ## v3.8.4 (2026-11-18)
 
 - Se ha restablecido el juego en la nube a 1080p, con preferencia por Edge y colores de captura corregidos en pantallas HDR.

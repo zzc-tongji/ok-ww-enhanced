@@ -703,7 +703,7 @@ msgid "Need mankind help"
 msgstr "自動肉鴿失敗，需要手動操作至下一節點！"
 
 msgid "current task"
-msgstr ""
+msgstr "目前任務"
 
 msgid "in main"
 msgstr ""
@@ -1246,8 +1246,8 @@ msgstr "已棄置聲骸超過1000時融合"
 msgid "Additional Tasks to Run After Daily Task"
 msgstr "每日任務後執行的附加任務"
 
-msgid "Select optional tasks. Nightmare Nest runs before stamina farming to help complete the daily task; the other tasks run afterward."
-msgstr "選擇可選任務。夢魘巢穴會在消耗體力前執行，以協助完成每日任務；其他任務將在之後執行。"
+msgid "Nightmare Nest runs after stamina farming. If Tacet Suppression yielded rewards, daily rewards are claimed before Nightmare Nest."
+msgstr "夢魘巢穴會在消耗波片後執行。如果已領取無音區獎勵，會先領取每日獎勵，再刷夢魘巢穴。"
 
 msgid "Teleport and Farm 4C Echo requires \"Teleport to Boss\" to be enabled in Farm Echo Task."
 msgstr "選擇「傳送並刷取4C聲骸」時，必須在刷取聲骸任務中啟用「傳送至首領」。"
@@ -1996,6 +1996,18 @@ msgstr "多帳號"
 msgid "Daily Activities"
 msgstr "日常活動"
 
+#: src/task/CultivationTask.py
+msgid "Cultivation Resource Farm"
+msgstr "刷共鳴者材料"
+
+#: src/task/CultivationTask.py
+msgid "Farm Ascension and Skill Materials for the selected Guidebook cultivation target. Skill Materials allow 3 reward claims per week. Simplified Chinese, 16:9. Uses current Waveplates only."
+msgstr "按索拉指南的培養目標刷取共鳴者突破材料和技能升級材料。技能升級材料每週只能領取 3 次獎勵。支援簡體中文和 16:9。僅使用目前的結晶波片。"
+#: src/task/CultivationTask.py
+msgid "Ascension Materials"
+msgstr "共鳴者突破材料"
+msgid "Skill Materials"
+msgstr "技能升級材料"
 msgid "Per-account Configuration"
 msgstr "分別設定"
 
@@ -2015,3 +2027,432 @@ msgstr "為每個帳號分別設定任務。關閉時執行原有多帳號每日
 
 msgid "Edit account order, enabled accounts, tasks and task settings."
 msgstr "編輯帳號順序、啟用狀態、執行任務及任務設定。"
+
+msgid "Rahai Blocks (Score Mode)"
+msgstr "拉海洛方塊（積分模式）"
+
+msgid ""
+"Open the score board before starting. Keep the PC game in the foreground "
+"while the task plays."
+msgstr "啟動前開啟積分棋盤。執行時請讓電腦版遊戲保持在前景。"
+
+#: src/task/CultivationTask.py
+msgid "Combat exceeded {seconds} seconds. Stopped. Check the team and retry."
+msgstr "戰鬥超過 {seconds} 秒。已停止，請檢查隊伍後重試。"
+
+#: src/task/CultivationTask.py
+msgid "Failed to read {label}. Stopped. Check the game screen and retry."
+msgstr "無法讀取{label}。已停止，請檢查遊戲畫面後重試。"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation target page did not open. Select a cultivation target in the Guidebook."
+msgstr "未開啟培養目標頁面。請在索拉指南中選擇培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Current Waveplates"
+msgstr "目前結晶波片"
+
+#: src/task/CultivationTask.py
+msgid "Remaining Waveplates on the result screen"
+msgstr "結算頁剩餘結晶波片"
+
+#: src/task/CultivationTask.py
+msgid "{material} quantities"
+msgstr "{material}數量"
+
+#: src/task/CultivationTask.py
+msgid "{material} quantities changed. Stopped. Run the task again."
+msgstr "{material}數量已變更。已停止，請重新執行任務。"
+
+#: src/task/CultivationTask.py
+msgid "Weekly claims left for Skill Materials not recognized. Stopped. Check the cultivation target."
+msgstr "未辨識技能升級材料本週剩餘次數。已停止，請檢查培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Material details"
+msgstr "培養材料詳情"
+
+#: src/task/CultivationTask.py
+msgid "Material inventory does not match the cultivation page. Stopped. Check the cultivation target."
+msgstr "材料庫存與培養頁面不一致。已停止，請檢查培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Met"
+msgstr "已滿足"
+
+#: src/task/CultivationTask.py
+msgid "{count} missing"
+msgstr "缺少 {count} 個"
+
+#: src/task/CultivationTask.py
+msgid ", {count} weekly claims left"
+msgstr "，本週剩餘 {count} 次"
+
+#: src/task/CultivationTask.py
+msgid "{owned}/{required}, {state}"
+msgstr "{owned}/{required}，{state}"
+
+#: src/task/CultivationTask.py
+msgid "Material: {name}, owned {owned}, required {required}, {state}"
+msgstr "培養材料：{name}，持有 {owned}，需求 {required}，{state}"
+
+#: src/task/CultivationTask.py
+msgid "{material} row is missing. Stopped. Check the cultivation target."
+msgstr "{material}列已消失。已停止，請檢查培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Team page did not open. Stopped. Check the selected challenge."
+msgstr "未進入編隊頁面。已停止，請檢查前往的副本。"
+
+#: src/task/CultivationTask.py
+msgid "Echo pickup incomplete, continuing to claim materials: {error}"
+msgstr "聲骸收取未完成，繼續領取材料：{error}"
+
+#: src/task/CultivationTask.py
+msgid "Claim costs {cost} Waveplates, expected {expected}. Stopped."
+msgstr "獎勵消耗為 {cost} 點，預期為 {expected} 點。已停止。"
+
+#: src/task/CultivationTask.py
+msgid "Reward chest not found. Stopped. Make sure the battle has ended."
+msgstr "未找到獎勵箱。已停止，請確認戰鬥已結束。"
+
+#: src/task/CultivationTask.py
+msgid "Claim dialog did not open. Stopped. Check the reward chest."
+msgstr "未開啟領取獎勵確認框。已停止，請檢查獎勵箱。"
+
+#: src/task/CultivationTask.py
+msgid "Waveplates below {cost}. Claim cancelled."
+msgstr "目前結晶波片不足 {cost} 點。已取消領取。"
+
+#: src/task/CultivationTask.py
+msgid "Claim result not confirmed. Stopped. Check the rewards before running again."
+msgstr "未確認獎勵領取結果。已停止，請核對獎勵後再執行。"
+
+#: src/task/CultivationTask.py
+msgid "Unexpected cultivation material count. Stopped. Check the cultivation target."
+msgstr "培養目標材料數量異常。已停止，請檢查培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Rewards not recognized. Stopped. Check the reward screen."
+msgstr "未辨識結算獎勵。已停止，請檢查獎勵畫面。"
+
+#: src/task/CultivationTask.py
+msgid "Reward material inventory"
+msgstr "獎勵材料庫存"
+
+#: src/task/CultivationTask.py
+msgid "Reward slot 5 is {name}, not a target material. Stopped. Check the rewards."
+msgstr "結算第 5 格為{name}，不是目標材料。已停止，請核對獎勵。"
+
+#: src/task/CultivationTask.py
+msgid "Unknown material in the reward inventory. Stopped. Check the rewards."
+msgstr "獎勵庫存出現未知材料。已停止，請核對獎勵。"
+
+#: src/task/CultivationTask.py
+msgid "Reward inventory is lower than before the claim. Stopped. Check the materials."
+msgstr "獎勵庫存小於領取前庫存。已停止，請核對材料。"
+
+#: src/task/CultivationTask.py
+msgid "Target materials did not increase after the claim. Stopped. Check the rewards."
+msgstr "領取後目標材料未增加。已停止，請核對獎勵。"
+
+#: src/task/CultivationTask.py
+msgid "Result screen closed before restarting. Stopped."
+msgstr "重新挑戰前結算頁已消失。已停止。"
+
+#: src/task/CultivationTask.py
+msgid "Leaving the challenge timed out. Return to the open world manually."
+msgstr "退出副本逾時。請手動返回大世界。"
+
+#: src/task/CultivationTask.py
+msgid "{material} has 0 weekly claims left, skipped"
+msgstr "{material}本週剩餘收取次數為 0，跳過"
+
+#: src/task/CultivationTask.py
+msgid "Stop Reason"
+msgstr "停止原因"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation materials meet the target"
+msgstr "培養材料已滿足需求"
+
+#: src/task/CultivationTask.py
+msgid "Skill Materials have 0 weekly claims left"
+msgstr "技能升級材料本週剩餘收取次數為 0"
+
+#: src/task/CultivationTask.py
+msgid "Waveplate budget from the task start is used up"
+msgstr "已用完任務開始時的結晶波片預算"
+
+#: src/task/CultivationTask.py
+msgid "Waveplates below {cost}"
+msgstr "目前結晶波片不足 {cost} 點"
+
+#: src/task/CultivationTask.py
+msgid "No material row enabled"
+msgstr "未啟用任何材料列"
+
+#: src/task/CultivationTask.py
+msgid "Challenge not completed, attempt {attempt}: {error}"
+msgstr "挑戰未完成，第 {attempt} 次：{error}"
+
+#: src/task/CultivationTask.py
+msgid "Challenge failed 2 times in a row. Stopped. Check the team."
+msgstr "挑戰連續失敗 2 次。已停止，請檢查隊伍。"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation target or inventory changed after a failed challenge. Stopped."
+msgstr "挑戰失敗後培養目標或庫存發生變化。已停止。"
+
+#: src/task/CultivationTask.py
+msgid "Remaining Waveplates after the claim not confirmed. Stopped. Check the rewards."
+msgstr "未確認獎勵扣費後的剩餘體力。已停止，請核對獎勵。"
+
+#: src/task/CultivationTask.py
+msgid "{material} weekly claims used up, row finished"
+msgstr "{material}本週剩餘收取次數已用完，結束該列"
+
+#: src/task/CultivationTask.py
+msgid "This task supports Simplified Chinese and 16:9 only. Adjust and retry."
+msgstr "本任務支援簡體中文和 16:9。請調整後重試。"
+
+#: src/task/CultivationTask.py
+msgid "Failed to return to the open world. Exit manually: {error}"
+msgstr "返回大世界失敗，請手動退出：{error}"
+
+#: src/task/CultivationTask.py
+msgid "Echo Set Tacet Suppression"
+msgstr "聲骸套裝無音區"
+
+#: src/task/CultivationTask.py
+msgid "Echo Set Nightmare Nest"
+msgstr "聲骸套裝夢魘聚落"
+
+#: src/task/CultivationTask.py
+msgid "Spend Waveplates on the echo set Tacet Suppression once no material row needs them."
+msgstr "材料行不再需要體力後，用剩餘結晶波片刷聲骸套裝無音區。"
+
+#: src/task/CultivationTask.py
+msgid "Clear the echo set Nightmare Nest. Costs no Waveplates."
+msgstr "清理聲骸套裝夢魘聚落，不消耗結晶波片。"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation Target"
+msgstr "培養目標"
+
+#: src/task/CultivationTask.py
+msgid "Cultivation Target follows the Guidebook cultivation target and the Cultivation Resource Farm task settings (Simplified Chinese, 16:9)."
+msgstr "培養目標按索拉指南中的培養目標和「刷共鳴者材料」任務設定刷取（簡體中文，16:9）。"
+
+#: src/task/CultivationTask.py
+msgid "CultivationTask Failed"
+msgstr "刷共鳴者材料失敗"
+
+#: src/task/CultivationTask.py
+msgid "Echo set row disappeared. Stopped. Check the cultivation target."
+msgstr "聲骸套裝行消失，已停止。請檢查培養目標。"
+
+#: src/task/CultivationTask.py
+msgid "Farm echo set Nightmare Nest {name} ({defeated}/{total})"
+msgstr "刷聲骸套裝夢魘聚落 {name}（{defeated}/{total}）"
+
+#: src/task/CultivationTask.py
+msgid "Farm echo set Tacet Suppression {name}"
+msgstr "刷聲骸套裝無音區 {name}"
+
+#: src/task/CultivationTask.py
+msgid "Farm the selected Guidebook cultivation target: Ascension and Skill Materials first, then the echo set Tacet Suppression with the remaining Waveplates. The echo set Nightmare Nest is always farmed. Simplified Chinese, 16:9."
+msgstr "按索拉指南的培養目標刷取：先刷共鳴者突破材料和技能升級材料，再用剩餘結晶波片刷聲骸套裝無音區；聲骸套裝夢魘聚落總會刷取。支援簡體中文和 16:9。"
+
+#: src/task/CultivationTask.py
+msgid "Nightmare Nest"
+msgstr "夢魘聚落"
+
+#: src/task/CultivationTask.py
+msgid "No Resonator material rows on the cultivation page"
+msgstr "培養頁沒有共鳴者材料行"
+
+#: src/task/CultivationTask.py
+msgid "No echo set Nightmare Nest on the cultivation page"
+msgstr "培養頁沒有聲骸套裝夢魘聚落"
+
+#: src/task/CultivationTask.py
+msgid "No echo set Tacet Suppression on the cultivation page"
+msgstr "培養頁沒有聲骸套裝無音區"
+
+#: src/task/CultivationTask.py
+msgid "Waveplates used on echo set Tacet Suppression"
+msgstr "結晶波片已用於聲骸套裝無音區"
+
+#: src/task/CultivationTask.py
+msgid "{name} already cleared ({defeated}/{total})"
+msgstr "{name} 已清理（{defeated}/{total}）"
+
+msgid "Timed out on the game login screen."
+msgstr "等待遊戲登入逾時，仍停在登入畫面。"
+
+msgid "Use Echo Box for Daily Echo"
+msgstr "使用聲骸箱子獲取每日聲骸"
+
+msgid ""
+"When needed, use an Echo box from the Bag to obtain an Echo and complete "
+"daily activities."
+msgstr "必要時，使用背包中的聲骸箱子獲取聲骸完成每日任務"
+
+#: src/task/EchoBoxMixin.py
+msgid "Echo box skipped: unsupported game language."
+msgstr "目前遊戲語言不受支援，略過聲骸箱子。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Looking for an Echo box on the current page"
+msgstr "在目前頁面尋找聲骸箱子"
+
+#: src/task/EchoBoxMixin.py
+msgid "No Echo boxes found on the current page."
+msgstr "目前頁面未找到聲骸箱子。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Used one Echo box and verified its consumption."
+msgstr "已使用 1 個聲骸箱子，並確認消耗。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Opening the Bag and locating the Special tab"
+msgstr "開啟背包並尋找特殊分類"
+
+#: src/task/EchoBoxMixin.py
+msgid "Scrolling the Bag category sidebar"
+msgstr "捲動背包分類列"
+
+#: src/task/EchoBoxMixin.py
+msgid "Could not find the Special tab in the Bag."
+msgstr "未能找到背包的特殊分類。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Reading the item name and quantity"
+msgstr "辨識物品名稱與數量"
+
+#: src/task/EchoBoxMixin.py
+msgid ""
+"Echo box result is uncertain. Check the Bag before running again; no retry "
+"was sent."
+msgstr "聲骸箱子結果待核實，未再次開箱。請檢查背包後再決定是否重新執行。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Could not reliably read the item name and quantity. No box was used."
+msgstr "無法可靠辨識物品名稱與數量，未使用箱子。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Could not uniquely locate an Echo box button."
+msgstr "無法唯一定位聲骸箱子的操作按鈕。"
+
+#: src/task/EchoBoxMixin.py
+msgid "Using one Echo box"
+msgstr "使用 1 個聲骸箱子"
+
+#: src/task/EchoBoxMixin.py
+msgid "Keep the game in the foreground while scrolling the Bag categories."
+msgstr "捲動背包分類列時，請保持遊戲在前景。"
+
+#: src/task/DailyTask.py
+msgid "Checking daily activity after claiming rewards"
+msgstr "檢查領取獎勵後的每日活躍度"
+
+#: src/task/DailyTask.py
+msgid "Could not read daily activity. No Echo box was used."
+msgstr "無法可靠辨識每日活躍度，未使用聲骸箱子。"
+
+#: src/task/DailyTask.py
+msgid "Claiming daily rewards after using one Echo box"
+msgstr "使用 1 個聲骸箱子後領取每日獎勵"
+
+#: src/task/DailyTask.py
+msgid "Echo box daily completion failed; continuing daily tasks: {error}"
+msgstr "聲骸箱子每日補足失敗，繼續每日任務：{error}"
+
+#: src/task/DailyTask.py
+msgid "Could not return to the open world after the Echo box step: {error}"
+msgstr "聲骸箱子流程結束後返回大世界失敗：{error}"
+
+#: src/task/DailyTask.py
+msgid "Cultivation Target requires Simplified Chinese; farming Tacet Suppression instead."
+msgstr "培養目標僅支援簡體中文，改為刷無音區。"
+
+msgid "🎁 4.0 Livestream Code Redemption"
+msgstr "🎁 4.0前瞻兌換碼"
+
+msgid "Redeem the 4.0 livestream codes NEWFEDERATION, CHAPTEROFTHEYEAR and MECHREADY and claim the mail rewards. The Daily Task also runs this once per account until the codes expire."
+msgstr "兌換4.0前瞻兌換碼 NEWFEDERATION、CHAPTEROFTHEYEAR、MECHREADY 並領取郵件獎勵。兌換碼過期前，日常一條龍也會為每個帳號執行一次。"
+
+msgid "Code redemption failed"
+msgstr "兌換碼兌換失敗"
+
+msgid "Redemption codes have expired"
+msgstr "兌換碼已過期"
+
+msgid "Redeem codes: {results}"
+msgstr "兌換結果：{results}"
+
+msgid "Redemption code dialog did not open"
+msgstr "兌換碼視窗未開啟"
+
+msgid "Cloud Game"
+msgstr "雲端遊戲"
+
+msgid "Compat Mode"
+msgstr "相容模式"
+
+msgid "Screen Resolution"
+msgstr "畫面解析度"
+
+msgid ""
+"Limit cloud ESC presses to 5 per 10 seconds and 3 per 15 seconds while "
+"returning to the main screen."
+msgstr "雲端遊戲每 10 秒最多按 5 次 ESC。返回主畫面時，每 15 秒最多按 3 次。"
+
+msgid "Browser viewport size. Restart OK-WW to apply."
+msgstr "瀏覽器顯示區域大小。重新啟動 OK-WW 後生效。"
+
+msgid "Cloud ESC rate limit reached. Waiting before retrying."
+msgstr "雲端遊戲 ESC 按鍵過於頻繁，稍後重試。"
+
+msgid "Nightmare Nest retry limit reached. Skipping this nest for this run."
+msgstr "夢魘巢穴重試次數已達上限，本次跳過該巢穴。"
+
+msgid "Enable Cloud Game"
+msgstr "啟用雲端遊戲"
+
+msgid "Turn off to remove the browser from the device list. Restart OK-WW to apply."
+msgstr "關閉後，裝置清單將不再顯示瀏覽器。重新啟動 OK-WW 後生效。"
+
+msgid "Alternate Substats"
+msgstr "備選有效詞條"
+
+msgid "Optional second group. Either group must meet the same rules on its own."
+msgstr "可選的第二組有效詞條。兩組分別判斷，任一組達標即可保留。"
+
+msgid "The map opened instead of the challenge. Check the cultivation target."
+msgstr "開啟了地圖，未進入挑戰。請檢查培養目標。"
+
+msgid "Battle Pass page not detected. Skipping rewards."
+msgstr "未辨識到先約電台頁面，跳過獎勵領取。"
+
+msgid "Daily tasks finished. Battle Pass rewards skipped because the page was not detected."
+msgstr "每日任務已結束。未辨識到先約電台頁面，已跳過獎勵領取。"
+
+msgid "Could not verify the Rechallenge button. Stopped."
+msgstr "未能確認「重新挑戰」按鈕，已停止。"
+
+msgid "Rechallenge did not finish loading. Stopped."
+msgstr "重新挑戰載入逾時，已停止。"
+
+msgid "Hide System Cursor"
+msgstr "隱藏系統游標"
+
+msgid "Middle Click Without Moving"
+msgstr "原地按下中鍵"
+
+msgid "Hide the pointer over the cloud game until you switch devices or disable this option."
+msgstr "在雲端遊戲頁面隱藏游標。切換裝置或關閉此選項後恢復顯示。"
+
+msgid "Keep the pointer in place when centering the camera in cloud games."
+msgstr "在雲端遊戲中重設視角時，保持滑鼠游標位置不變。"

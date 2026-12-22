@@ -41,8 +41,18 @@
 
 **使用本软件即表示您已阅读、理解并同意以上声明，并自愿承担一切潜在风险。**
 
+## 📥 下载与安装
+
+**推荐使用 [OK脚本管家（OK-Manager）](https://github.com/ok-oldking/ok-manager) 下载和管理 ok-ww。** 它可以一键安装、自动更新 ok-ww，并把鸣潮和其他游戏的日常脚本（如原神的 BetterGI、崩坏：星穹铁道的三月七小助手、绝区零的绝区零一条龙、明日方舟的 MAA）排进队列依次执行。
+
+1. 从 [GitHub](https://github.com/ok-oldking/ok-manager/releases/latest) 或 [Mirror酱](https://mirrorchyan.com/zh/projects?rid=ok-manager) 下载 OK-Manager 安装包（文件名以 `-setup.exe` 结尾）并安装。
+2. 在「项目管理」页点击「添加项目」→「内置项目…」，选择 OK-WW（鸣潮）。
+3. 选择 GitHub 或 Mirror酱 自动下载并安装 ok-ww。
+
+也可以在 [Releases](https://github.com/ok-oldking/ok-wuthering-waves/releases/latest) 页面直接下载 ok-ww 的安装包或免安装包，每个文件的用途见发布页的“下载哪个文件”。
+
 ## ✨ 主要功能
-<img width="1774" height="1182" alt="QQ_1762960844719" src="https://github.com/user-attachments/assets/c5eb0145-0d45-44f9-85b3-184de0ef20bf" />
+<img width="1217" height="945" alt="ok-ww 界面演示" src="https://raw.githubusercontent.com/ok-oldking/ok-wuthering-waves/master/readme/demo.webp" />
 
 *   **高分辨率支持**: 流畅运行于 4K 及以下所有 16:9 分辨率（最低 1280x720）。部分功能兼容 21:9 等超宽屏。
 *   **后台模式**: 支持游戏窗口最小化或被遮挡时在后台运行，不影响您使用电脑。
@@ -100,12 +110,30 @@
 您可以通过命令行参数实现自动化启动。
 
 ```powershell
-# 示例：启动后自动执行第一个任务（一条龙），并在任务完成后退出程序
-.\.venv\Scripts\python.exe main.py -t 1 -e
+# 示例：启动后自动执行日常任务（一条龙），并在任务完成后退出程序
+.\.venv\Scripts\python.exe main.py -t DailyTask -e
 ```
 
-*   `-t` 或 `--task`: 启动后自动执行第 N 个任务。`1` 代表任务列表中的第一个。
+*   `-t` 或 `--task`: 启动后自动执行指定任务，可填写任务的类名（如 `DailyTask`）或任务名称。
 *   `-e` 或 `--exit`: 任务执行完毕后自动退出程序。
+
+常用任务（`-t` 可填写类名）：
+
+| 类名 | 任务 |
+| --- | --- |
+| `DailyTask` | 日常一条龙 |
+| `FarmEchoTask` | 刷4C(大世界/副本) |
+| `NightmareNestTask` | 梦魇巢穴 |
+| `TacetTask` | 无音区 |
+| `ForgeryTask` | 凝素领域 |
+| `SimulationTask` | 模拟领域 |
+| `CultivationTask` | 刷共鸣者材料 |
+| `MultiAccountDailyTask` | 多账号一条龙 |
+| `MultiAccountConfigTask` | 多账号配置执行 |
+| `MergeEchoTask` | 融合已弃置声骸 |
+| `EnhanceEchoTask` | 批量强化声骸 |
+| `ChangeEchoTask` | 批量修改声骸主属性 |
+| `GardenTask` | 自动周常乐园 |
 
 ## 💬 加入我们
 

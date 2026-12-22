@@ -19,7 +19,6 @@ env:
   PYTHONIOENCODING: 'UTF-8'
   PYTHONLEGACYWINDOWSSTDIO: 'UTF-8'
   BUILD_EXE: 'true'
-#  USE_RELEASE: 'https://api.github.com/repos/ok-oldking/ok-wuthering-waves/releases/tags/v3.5.15'
 
 jobs:
   validate:
@@ -167,11 +166,14 @@ jobs:
           show_author: true
 
   package:
-    name: 3 · Build portable packages
+    name: 3 · Build, sign and package
     needs: synchronize
     runs-on: windows-latest
+    outputs:
+      asset_hashes: ${{ steps.asset_hashes.outputs.hashes }}
     env:
-      SIGN_BUILD: 'false'
+      # Stable releases sign the launcher and each setup separately.
+      SIGN_BUILD: ${{ needs.synchronize.outputs.is_release }}
 
     steps:
       - name: Configure runner
@@ -207,187 +209,101 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: python -m ok.update.inline_ok_requirements --tag "$env:RELEASE_TAG"
 
-      - name: Reuse base executable
-        id: reuse_executable
-        uses: ok-oldking/pyappify-action@69bf7ae364e8c7f0606f34df86d432168a46f4bf
-        if: env.BUILD_EXE == 'true' && env.USE_RELEASE != ''
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        with:
-          version: v1.2.7
-          build_setup: false
-          use_release: ${{ env.USE_RELEASE }}
-          add_version_name: true
-          package_zip: true
-          package_zip_format: 7z
-
-      - name: Build portable packages
+      # The second invocation reuses the signed launcher for every ZIP and installer.
+      - name: Build setups and update packages
         id: build_executable
-        uses: ok-oldking/pyappify-action@69bf7ae364e8c7f0606f34df86d432168a46f4bf
-        if: env.BUILD_EXE == 'true' && env.USE_RELEASE == ''
+        uses: ok-oldking/pyappify-action@d1fd1b478b97208e800bf0251057188020271ea0 # v1.1.11
+        if: env.BUILD_EXE == 'true'
         with:
-          version: v1.2.7
-          build_setup: false
+          version: v2.0.0
+          build_setup: true
           build_exe_only: ${{ env.SIGN_BUILD == 'true' }}
           add_version_name: true
-          package_zip: true
-          package_zip_format: 7z
+          package_update: true
 
-      - name: Upload portable executable for signing
-        id: upload_executable
-        uses: actions/upload-artifact@v4
-        if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true' && env.USE_RELEASE == ''
+      - name: Sign launcher
+        uses: ./.github/actions/sign-exe
+        if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true'
         with:
-          name: portable-executable-to-sign
-          path: ${{ steps.build_executable.outputs.exe-path }}
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Sign portable executable
-        id: sign_executable
-        uses: signpath/github-action-submit-signing-request@v2.2
-        if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true' && env.USE_RELEASE == ''
-        with:
-          api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
-          organization-id: '639bc6dd-9623-43cd-ac75-50a445898012'
-          project-slug: 'ok-wuthering-waves'
-          signing-policy-slug: 'release-signing'
-          artifact-configuration-slug: 'single-exe'
-          github-artifact-id: '${{ steps.upload_executable.outputs.artifact-id }}'
-          wait-for-completion: false
-
-      - name: Approve portable executable signing
-        uses: fjogeleit/http-request-action@v1
-        if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true' && env.USE_RELEASE == ''
-        with:
-          url: 'https://app.signpath.io/API/v1/639bc6dd-9623-43cd-ac75-50a445898012/SigningRequests/${{ steps.sign_executable.outputs.signing-request-id }}/Approve'
-          method: POST
-          bearerToken: '${{ secrets.SIGNPATH_API_TOKEN }}'
-          contentType: application/json
-          data: '{}'
-          preventFailureOnNoResponse: true
-          retry: 60
-          retryWait: 10000
-
-      - name: Download signed portable executable
-        if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true' && env.USE_RELEASE == ''
-        shell: pwsh
-        env:
-          SIGNING_REQUEST_ID: ${{ steps.sign_executable.outputs.signing-request-id }}
-          SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
-          OUTPUT_DIRECTORY: ${{ steps.build_executable.outputs.exe-folder }}
-        run: |
-          $baseUrl = "https://app.signpath.io/API/v1/639bc6dd-9623-43cd-ac75-50a445898012/SigningRequests/$env:SIGNING_REQUEST_ID"
-          $headers = @{ Authorization = "Bearer $env:SIGNPATH_API_TOKEN" }
-          $deadline = (Get-Date).AddSeconds(60000)
-
-          do {
-            $status = Invoke-RestMethod -Uri "$baseUrl/Status" -Headers $headers
-            Write-Host "SignPath status: $($status.status) ($($status.workflowStatus))"
-
-            if ($status.status -eq 'Completed') {
-              break
-            }
-
-            if ($status.isFinalStatus) {
-              throw "SignPath request ended with status '$($status.status)' ($($status.workflowStatus))."
-            }
-
-            if ((Get-Date) -ge $deadline) {
-              throw 'Timed out waiting for SignPath to sign the portable executable.'
-            }
-
-            Start-Sleep -Seconds 10
-          } while ($true)
-
-          $archivePath = Join-Path $env:RUNNER_TEMP 'signed-portable-executable.zip'
-          $outputDirectory = [System.IO.Path]::GetFullPath($env:OUTPUT_DIRECTORY)
-          New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
-          Invoke-WebRequest -Uri "$baseUrl/SignedArtifact" -Headers $headers -OutFile $archivePath
-          Expand-Archive -LiteralPath $archivePath -DestinationPath $outputDirectory -Force
+          file: ${{ steps.build_executable.outputs.exe-path }}
+          configuration: single-exe
+          token: ${{ secrets.SIGNPATH_API_TOKEN }}
 
       - name: Build installers
         id: build_installers
-        uses: ok-oldking/pyappify-action@69bf7ae364e8c7f0606f34df86d432168a46f4bf
+        uses: ok-oldking/pyappify-action@d1fd1b478b97208e800bf0251057188020271ea0 # v1.1.11
         if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true'
         with:
-          version: v1.2.7
-          build_setup: false
+          version: v2.0.0
+          build_setup: true
           add_version_name: true
-          package_zip: true
-          package_zip_format: 7z
+          package_update: true
 
-      - name: Upload China installer for signing
-        id: upload_china_installer
-        uses: actions/upload-artifact@v4
+      - name: Resolve installer version
+        id: version
+        shell: pwsh
+        run: |
+          "number=$($env:GITHUB_REF_NAME.TrimStart('v'))" >> $env:GITHUB_OUTPUT
+
+      - name: Sign China setup http update
+        uses: ./.github/actions/sign-exe
         if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true'
         with:
-          name: china-installer-to-sign
-          path: pyappify_dist/ok-ww-win32-China-setup-*.exe
-          if-no-files-found: error
-          retention-days: 1
+          file: pyappify_dist/ok-ww-win32-China-setup-${{ steps.version.outputs.number }}-http-update.exe
+          configuration: setupexe
+          token: ${{ secrets.SIGNPATH_API_TOKEN }}
 
-      - name: Sign China installer
-        id: sign_china_installer
-        uses: signpath/github-action-submit-signing-request@v2.2
+      - name: Sign China setup
+        uses: ./.github/actions/sign-exe
         if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true'
         with:
-          api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
-          organization-id: '639bc6dd-9623-43cd-ac75-50a445898012'
-          project-slug: 'ok-wuthering-waves'
-          signing-policy-slug: 'release-signing'
-          artifact-configuration-slug: 'setupexe'
-          github-artifact-id: '${{ steps.upload_china_installer.outputs.artifact-id }}'
-          wait-for-completion: false
+          file: pyappify_dist/ok-ww-win32-China-setup-${{ steps.version.outputs.number }}.exe
+          configuration: setupexe
+          token: ${{ secrets.SIGNPATH_API_TOKEN }}
 
-      - name: Approve China installer signing
-        uses: fjogeleit/http-request-action@v1
+      - name: Sign Global setup http update
+        uses: ./.github/actions/sign-exe
         if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true'
         with:
-          url: 'https://app.signpath.io/API/v1/639bc6dd-9623-43cd-ac75-50a445898012/SigningRequests/${{ steps.sign_china_installer.outputs.signing-request-id }}/Approve'
-          method: POST
-          bearerToken: '${{ secrets.SIGNPATH_API_TOKEN }}'
-          contentType: application/json
-          data: '{}'
-          preventFailureOnNoResponse: true
-          retry: 60
-          retryWait: 10000
+          file: pyappify_dist/ok-ww-win32-Global-setup-${{ steps.version.outputs.number }}-http-update.exe
+          configuration: setupexe
+          token: ${{ secrets.SIGNPATH_API_TOKEN }}
 
-      - name: Download signed China installer
+      - name: Sign Global setup
+        uses: ./.github/actions/sign-exe
         if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true'
+        with:
+          file: pyappify_dist/ok-ww-win32-Global-setup-${{ steps.version.outputs.number }}.exe
+          configuration: setupexe
+          token: ${{ secrets.SIGNPATH_API_TOKEN }}
+
+      - name: Sign online setup
+        uses: ./.github/actions/sign-exe
+        if: env.BUILD_EXE == 'true' && env.SIGN_BUILD == 'true'
+        with:
+          file: pyappify_dist/ok-ww-win32-online-setup-${{ steps.version.outputs.number }}.exe
+          configuration: setupexe
+          token: ${{ secrets.SIGNPATH_API_TOKEN }}
+
+      - name: Verify signed launchers and setup packages
+        if: env.SIGN_BUILD == 'true'
         shell: pwsh
         env:
-          SIGNING_REQUEST_ID: ${{ steps.sign_china_installer.outputs.signing-request-id }}
-          SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+          SIGNED_LAUNCHER: ${{ steps.build_executable.outputs.exe-path }}
+        run: ./.github/scripts/verify_release.ps1
+
+      # Publish checks its download against these: an artifact download once stopped partway
+      # without an error, and v3.8.23 was published with 2 of 7 files and a truncated setup.
+      - name: Hash release assets
+        id: asset_hashes
+        if: env.BUILD_EXE == 'true'
+        shell: pwsh
         run: |
-          $baseUrl = "https://app.signpath.io/API/v1/639bc6dd-9623-43cd-ac75-50a445898012/SigningRequests/$env:SIGNING_REQUEST_ID"
-          $headers = @{ Authorization = "Bearer $env:SIGNPATH_API_TOKEN" }
-          $deadline = (Get-Date).AddSeconds(60000)
-
-          do {
-            $status = Invoke-RestMethod -Uri "$baseUrl/Status" -Headers $headers
-            Write-Host "SignPath status: $($status.status) ($($status.workflowStatus))"
-
-            if ($status.status -eq 'Completed') {
-              break
-            }
-
-            if ($status.isFinalStatus) {
-              throw "SignPath request ended with status '$($status.status)' ($($status.workflowStatus))."
-            }
-
-            if ((Get-Date) -ge $deadline) {
-              throw 'Timed out waiting for SignPath to sign the China installer.'
-            }
-
-            Start-Sleep -Seconds 10
-          } while ($true)
-
-          $archivePath = Join-Path $env:RUNNER_TEMP 'signed-china-installer.zip'
-          $outputDirectory = [System.IO.Path]::GetFullPath('pyappify_dist')
-          New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
-          Invoke-WebRequest -Uri "$baseUrl/SignedArtifact" -Headers $headers -OutFile $archivePath
-          Expand-Archive -LiteralPath $archivePath -DestinationPath $outputDirectory -Force
+          $hashes = Get-ChildItem pyappify_dist -File | Sort-Object Name | ForEach-Object {
+            "$($_.Name)=$((Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant())"
+          }
+          $hashes | Write-Host
+          "hashes=$($hashes -join ' ')" >> $env:GITHUB_OUTPUT
 
       - name: Stage release assets
         uses: actions/upload-artifact@v4
@@ -404,29 +320,71 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - name: Download release assets
         uses: actions/download-artifact@v4
         with:
           name: release-assets
           path: pyappify_dist
 
+      # If this fails, re-run only this job: the artifact is kept for 7 days.
+      - name: Check release assets
+        shell: bash
+        env:
+          EXPECTED: ${{ needs.package.outputs.asset_hashes }}
+        run: |
+          [ -n "$EXPECTED" ] || { echo "::error::The package job recorded no asset hashes."; exit 1; }
+          failed=0
+          for entry in $EXPECTED; do
+            name="${entry%=*}"
+            expected="${entry##*=}"
+            actual=$(sha256sum "pyappify_dist/$name" 2>/dev/null | cut -d' ' -f1 || true)
+            if [ "$actual" != "$expected" ]; then
+              echo "::error::$name is ${actual:-missing}, expected $expected"
+              failed=1
+            fi
+          done
+          extra=$(ls pyappify_dist | wc -l)
+          [ "$extra" -eq "$(wc -w <<< "$EXPECTED")" ] || { echo "::error::pyappify_dist holds $extra files"; failed=1; }
+          [ "$failed" -eq 0 ] && echo "All $(wc -w <<< "$EXPECTED") release assets downloaded intact."
+          exit "$failed"
+
       - name: Get app version
         id: app_version
         shell: bash
         run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install YAML parser for netdisk_links.yml
+        run: python3 -m pip install PyYAML==6.0.3
+
+      - name: Generate release notes
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          START_TAG: ${{ needs.synchronize.outputs.start_tag }}
+          END_TAG: ${{ needs.synchronize.outputs.end_tag }}
+          FALLBACK_CHANGES: ${{ needs.synchronize.outputs.changes }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 .github/scripts/generate_release_notes.py \
+            --tag "$RELEASE_TAG" \
+            --output release_notes.md
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          body: |
-            **使用本工具存在封号风险。如果你不清楚自己在做什么，请不要使用。**
-
-            ### 更新日志 ${{ needs.synchronize.outputs.start_tag }} -> ${{ needs.synchronize.outputs.end_tag }}:
-              ${{ needs.synchronize.outputs.changes }}
-            ### Install from source
-              See the [source installation guide](https://github.com/ok-oldking/ok-wuthering-waves/blob/master/docs/development/contributing.md).
+          body_path: release_notes.md
           draft: false
           prerelease: ${{ needs.synchronize.outputs.is_release != 'true' }}
           files: pyappify_dist/*
@@ -437,5 +395,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh workflow run --repo "$GITHUB_REPOSITORY" mirrorchyan_uploading
+          gh workflow run --repo "$GITHUB_REPOSITORY" mirrorchyan_uploading -f tag="$GITHUB_REF_NAME"
           gh workflow run --repo "$GITHUB_REPOSITORY" mirrorchyan_release_note

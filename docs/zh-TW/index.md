@@ -39,8 +39,18 @@
 
 **使用本軟體即表示您已閱讀、理解並同意以上聲明，並自願承擔一切潛在風險。**
 
+## 📥 下載與安裝
+
+**推薦使用 [OK腳本管家（OK-Manager）](https://github.com/ok-oldking/ok-manager) 下載和管理 ok-ww。** 它可以一鍵安裝、自動更新 ok-ww，並把鳴潮和其他遊戲的日常腳本（如原神的 BetterGI、崩壞：星穹鐵道的三月七小助手、絕區零的絕區零一條龍、明日方舟的 MAA）排進佇列依序執行。
+
+1. 從 [GitHub](https://github.com/ok-oldking/ok-manager/releases/latest) 或 [Mirror醬](https://mirrorchyan.com/zh/projects?rid=ok-manager) 下載 OK-Manager 安裝檔（檔名以 `-setup.exe` 結尾）並安裝。
+2. 在軟體中新增內建項目 OK-WW（鳴潮）。
+3. 選擇 GitHub 或 Mirror醬 自動下載並安裝 ok-ww。
+
+也可以在 [Releases](https://github.com/ok-oldking/ok-wuthering-waves/releases/latest) 頁面直接下載 ok-ww 的安裝檔或免安裝包，每個檔案的用途見發布頁的「Which file to download」。
+
 ## ✨ 主要功能
-<img width="1774" height="1182" alt="QQ_1762960844719" src="https://github.com/user-attachments/assets/c5eb0145-0d45-44f9-85b3-184de0ef20bf" />
+<img width="1217" height="945" alt="ok-ww 介面示範" src="https://raw.githubusercontent.com/ok-oldking/ok-wuthering-waves/master/readme/demo.webp" />
 
 *   **高解析度支援**: 流暢執行於 4K 及以下所有 16:9 解析度（最低 1280x720）。部分功能相容 21:9 等超寬螢幕。
 *   **背景模式**: 支援遊戲視窗最小化或被遮擋時在背景執行，不影響您使用電腦。
@@ -98,12 +108,30 @@
 您可以透過命令列參數實現自動化啟動。
 
 ```powershell
-# 範例：啟動後自動執行第一個任務（一條龍），並在任務完成後結束程式
-.\.venv\Scripts\python.exe main.py -t 1 -e
+# 範例：啟動後自動執行日常任務（一條龍），並在任務完成後結束程式
+.\.venv\Scripts\python.exe main.py -t DailyTask -e
 ```
 
-*   `-t` 或 `--task`: 啟動後自動執行第 N 個任務。`1` 代表任務清單中的第一個。
+*   `-t` 或 `--task`: 啟動後自動執行指定任務，可填寫任務的類別名稱（如 `DailyTask`）或任務名稱。
 *   `-e` 或 `--exit`: 任務執行完畢後自動結束程式。
+
+常用任務（`-t` 可填寫類別名稱）：
+
+| 類別名稱 | 任務 |
+| --- | --- |
+| `DailyTask` | 每日一條龍 |
+| `FarmEchoTask` | 刷4C(大世界/副本) |
+| `NightmareNestTask` | 夢魘巢穴 |
+| `TacetTask` | 無音區 |
+| `ForgeryTask` | 凝素領域 |
+| `SimulationTask` | 模擬領域 |
+| `CultivationTask` | 刷共鳴者材料 |
+| `MultiAccountDailyTask` | 多帳號一條龍 |
+| `MultiAccountConfigTask` | 多帳號設定執行 |
+| `MergeEchoTask` | 融合已棄置聲骸 |
+| `EnhanceEchoTask` | 批次強化聲骸 |
+| `ChangeEchoTask` | 批次修改聲骸主屬性 |
+| `GardenTask` | 自動週常樂園 |
 
 ## 💬 加入我們
 
