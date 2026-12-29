@@ -565,6 +565,12 @@ msgstr "⭐ 每日任務"
 msgid "open game, login, monthly card, mail, farm, activity, radio"
 msgstr "啟動, 月卡, 郵件, 刷體力, 活躍度 (未完成不報錯), 先約電台"
 
+msgid "Fixed Count"
+msgstr "固定數量"
+
+msgid "Cultivation Target requires Simplified Chinese. Continuing with Fixed Count."
+msgstr "培養目標需要簡體中文，將按固定數量繼續。"
+
 msgid "Run Tacet or Forgery First"
 msgstr "優先運行 無音區 或 凝素領域"
 

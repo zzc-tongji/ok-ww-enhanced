@@ -609,6 +609,12 @@ msgstr "⭐ Tarea diaria"
 msgid "open game, login, monthly card, mail, farm, activity, radio"
 msgstr "abrir juego, iniciar sesión, pase mensual, correo, farmear, actividad, radio"
 
+msgid "Fixed Count"
+msgstr "Cantidad fija"
+
+msgid "Cultivation Target requires Simplified Chinese. Continuing with Fixed Count."
+msgstr "El objetivo de cultivo requiere chino simplificado. Se continúa con cantidad fija."
+
 msgid "Run Tacet or Forgery First"
 msgstr "Ejecutar primero Supresión Tacet o Forja"
 

@@ -10,8 +10,11 @@ from src.task.DailyTask2 import (
     ADDITIONAL_TASKS,
     AUTO_FARM_NIGHTMARE_NEST,
     CULTIVATION_TARGET,
+    CULTIVATION_UNAVAILABLE,
+    FIXED_COUNT,
     TELEPORT_AND_FARM_4C_ECHO,
     USE_ECHO_BOX_FOR_DAILY,
+    WHICH_TO_FARM,
     DailyTask2,
 )
 from src.task.FarmEchoTask import FarmEchoTask
@@ -72,6 +75,7 @@ class TestDailyTask2Schedule(unittest.TestCase):
             'Farm Nightmare Nest for Daily Echo': True,
             'Run Tacet or Forgery First': 'Tacet First',
             USE_ECHO_BOX_FOR_DAILY: False,
+            WHICH_TO_FARM: FIXED_COUNT,
             CULTIVATION_TARGET: False,
         }
         task.tr = str
@@ -127,7 +131,7 @@ class TestDailyTask2Schedule(unittest.TestCase):
 
     def test_cultivation_skips_only_the_single_daily_echo_nest(self):
         task = self.make_runner()
-        task.config[CULTIVATION_TARGET] = True
+        task.config[WHICH_TO_FARM] = CULTIVATION_TARGET
         task.open_daily.return_value = (40, False)
         cultivation = Mock(game_lang='zh_CN')
         cultivation.nightmare_enabled.return_value = True
@@ -142,7 +146,7 @@ class TestDailyTask2Schedule(unittest.TestCase):
 
     def test_farm_all_nests_still_runs_when_cultivation_clears_its_nest(self):
         task = self.make_runner()
-        task.config[CULTIVATION_TARGET] = True
+        task.config[WHICH_TO_FARM] = CULTIVATION_TARGET
         task.config[ADDITIONAL_TASKS] = [AUTO_FARM_NIGHTMARE_NEST]
         task.open_daily.return_value = (40, False)
         cultivation = Mock(game_lang='zh_CN')
@@ -156,32 +160,44 @@ class TestDailyTask2Schedule(unittest.TestCase):
 
     def test_missing_cultivation_task_continues_with_count_farms(self):
         task = self.make_runner()
-        task.config[CULTIVATION_TARGET] = True
+        task.config[WHICH_TO_FARM] = CULTIVATION_TARGET
         farms = Mock()
         task.get_task_by_class.side_effect = lambda cls: None if cls is CultivationTask else farms
 
         self.run_task(task)
 
-        task.log_info.assert_any_call(
-            'Cultivation Target requires Simplified Chinese; farming Tacet Suppression instead.',
-            notify=True,
-        )
+        task.log_info.assert_any_call(CULTIVATION_UNAVAILABLE, notify=True)
         farms.farm_tacet.assert_called_once()
+        farms.farm_forgery.assert_called_once()
+        farms.farm_simulation.assert_called_once()
         farms.farm_cultivation.assert_not_called()
 
-    def test_unsupported_cultivation_language_is_not_retried(self):
+    def test_cultivation_failure_is_retried(self):
         task = self.make_runner(retry=3)
-        task.config[CULTIVATION_TARGET] = True
-        cultivation = Mock(game_lang='en_US')
+        task.config[WHICH_TO_FARM] = CULTIVATION_TARGET
+        task.open_daily.return_value = (40, False)
+        cultivation = Mock()
+        cultivation.nightmare_enabled.return_value = False
+        cultivation.farm_cultivation.side_effect = RuntimeError('cultivation failed')
+        task.get_task_by_class.return_value = cultivation
+
+        self.run_task(task)
+
+        self.assertEqual(cultivation.farm_cultivation.call_count, 3)
+        task.log_error.assert_any_call('未能完成养成目标，需要手动登陆游戏处理。', notify=True)
+        cultivation.farm_tacet.assert_not_called()
+
+    def test_completed_daily_skips_cultivation(self):
+        task = self.make_runner()
+        task.config[WHICH_TO_FARM] = CULTIVATION_TARGET
+        task.open_daily.return_value = (180, True)
+        cultivation = Mock()
         task.get_task_by_class.return_value = cultivation
 
         self.run_task(task)
 
         cultivation.farm_cultivation.assert_not_called()
-        task.log_error.assert_any_call(
-            'This task supports Simplified Chinese and 16:9 only. Adjust and retry.',
-            notify=True,
-        )
+        cultivation.farm_tacet.assert_not_called()
 
     def test_closed_battle_pass_is_retried_then_reported(self):
         task = self.make_runner(retry=2)
@@ -198,7 +214,12 @@ class TestDailyTask2Schedule(unittest.TestCase):
         executor.global_config.get_config.return_value = {}
         created = DailyTask2(executor, Mock())
         self.assertFalse(created.default_config[USE_ECHO_BOX_FOR_DAILY])
-        self.assertFalse(created.default_config[CULTIVATION_TARGET])
+        self.assertEqual(created.default_config[WHICH_TO_FARM], FIXED_COUNT)
+        self.assertEqual(
+            created.config_type[WHICH_TO_FARM]['sub_configs'][FIXED_COUNT],
+            ['Run Tacet or Forgery First'],
+        )
+        self.assertEqual(created.config_type[WHICH_TO_FARM]['sub_configs'][CULTIVATION_TARGET], [])
 
         task = self.make_runner()
         self.run_task(task)

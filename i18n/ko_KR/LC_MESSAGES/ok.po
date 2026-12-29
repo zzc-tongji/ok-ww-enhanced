@@ -567,6 +567,12 @@ msgstr "⭐ 일일 작업"
 msgid "open game, login, monthly card, mail, farm, activity, radio"
 msgstr "게임 실행, 로그인, 월정액 카드, 우편, 파밍, 활동도, 라디오"
 
+msgid "Fixed Count"
+msgstr "고정 횟수"
+
+msgid "Cultivation Target requires Simplified Chinese. Continuing with Fixed Count."
+msgstr "육성 목표는 간체 중국어가 필요합니다. 고정 횟수로 계속합니다."
+
 msgid "Run Tacet or Forgery First"
 msgstr "무음 구역 또는 응소의 영역 먼저 실행"
 

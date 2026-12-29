@@ -27,7 +27,10 @@ TELEPORT_AND_FARM_4C_ECHO = 'Teleport and Farm 4C Echo'
 ADVANCED_SKILL_MATERIAL = '4C Echo and Advanced Skill Material'
 ADDITIONAL_TASKS = 'Additional Tasks to Run After Daily Task'
 USE_ECHO_BOX_FOR_DAILY = 'Use Echo Box for Daily Echo'
+WHICH_TO_FARM = 'Which to Farm'
+FIXED_COUNT = 'Fixed Count'
 CULTIVATION_TARGET = 'Cultivation Target'
+CULTIVATION_UNAVAILABLE = 'Cultivation Target requires Simplified Chinese. Continuing with Fixed Count.'
 
 
 class DailyTask2(EchoBoxMixin, WWOneTimeTask, BaseCombatTask):
@@ -37,6 +40,7 @@ class DailyTask2(EchoBoxMixin, WWOneTimeTask, BaseCombatTask):
         self.name = '⭐ Daily Task'
         self.support_schedule_task = True
         self.default_config = {
+            WHICH_TO_FARM: FIXED_COUNT,
             'Run Tacet or Forgery First': 'Tacet First',
             'Which Tacet Suppression to Farm': 1,  # starts with 1
             'Tacet Suppression Count': 0,
@@ -46,7 +50,6 @@ class DailyTask2(EchoBoxMixin, WWOneTimeTask, BaseCombatTask):
             'Simulation Challenge Count': 0,
             'Farm Nightmare Nest for Daily Echo': True,
             USE_ECHO_BOX_FOR_DAILY: False,
-            CULTIVATION_TARGET: False,
             ADDITIONAL_TASKS: [CHECK_WEEKLY_GARDEN],
             'Task Retry': 5,
             'Exit with Error': True,
@@ -60,12 +63,8 @@ class DailyTask2(EchoBoxMixin, WWOneTimeTask, BaseCombatTask):
             'Simulation Challenge Count': 'farm Simulation Challenge N time(s), 40 stamina per time, set a large number to use all stamina',
             'Farm Nightmare Nest for Daily Echo': 'Farm 1 Echo from Nightmare Nest to complete Daily Task when needed.',
             USE_ECHO_BOX_FOR_DAILY: 'When needed, use an Echo box from the Bag to obtain an Echo and complete daily activities.',
-            CULTIVATION_TARGET: 'Cultivation Target follows the Guidebook cultivation target and the '
-                                 'Cultivation Resource Farm task settings (Simplified Chinese, 16:9). '
-                                 'Runs before count-based farms and spends Waveplates first, including '
-                                 'echo-set Tacet up to the daily 180. Set Tacet Suppression Count to 0 '
-                                 'to avoid a second Tacet run. If guidebook stamina OCR fails, used stamina '
-                                 'may be 0 and cultivation Tacet can spend 180 before later counts are capped to 0.',
+            WHICH_TO_FARM: 'Cultivation Target follows the Guidebook cultivation target and the '
+                           'Cultivation Resource Farm task settings (Simplified Chinese, 16:9).',
             ADDITIONAL_TASKS: 'Select optional tasks. (1) Nightmare Nest: runs before stamina farming to help complete the daily task (2) 4C Echo and Advanced Skill Material: runs before stamina farming (3) other tasks: run afterward.',
             'Task Retry': 'retry time(s) for each task',
             'Exit with Error': 'exit game and app with exception raised when option [Exit After Task] checked'
@@ -80,6 +79,14 @@ class DailyTask2(EchoBoxMixin, WWOneTimeTask, BaseCombatTask):
             'Simulation Challenge Count',
         ]
         self.config_type = {
+            WHICH_TO_FARM: {
+                'type': 'drop_down',
+                'options': [FIXED_COUNT, CULTIVATION_TARGET],
+                'sub_configs': {
+                    FIXED_COUNT: ['Run Tacet or Forgery First'],
+                    CULTIVATION_TARGET: [],
+                }
+            },
             'Run Tacet or Forgery First': {
                 'type': 'drop_down',
                 'options': ['Tacet First', 'Forgery First'],
@@ -105,6 +112,12 @@ class DailyTask2(EchoBoxMixin, WWOneTimeTask, BaseCombatTask):
         }
         self.add_exit_after_config()
         self.description = 'open game, login, monthly card, mail, farm, activity, radio'
+
+    def selected_farm_mode(self):
+        mode = self.config.get(WHICH_TO_FARM, FIXED_COUNT)
+        if mode not in (FIXED_COUNT, CULTIVATION_TARGET):
+            return FIXED_COUNT
+        return mode
 
     def run(self):
         try:
@@ -153,11 +166,16 @@ class DailyTask2(EchoBoxMixin, WWOneTimeTask, BaseCombatTask):
             current_task = 'nightmare'
             nightmare_all = AUTO_FARM_NIGHTMARE_NEST in additional_tasks
             used_stamina, daily_reward_ready = self.open_daily()
-            cultivation_task = self.get_task_by_class(CultivationTask) if self.config.get(CULTIVATION_TARGET, False) else None
+            farm_mode = self.selected_farm_mode()
+            need_stamina = (not daily_reward_ready) and used_stamina < 180
+            cultivation_task = self.get_task_by_class(CultivationTask) if farm_mode == CULTIVATION_TARGET else None
+            will_run_cultivation = bool(
+                cultivation_task and need_stamina and cultivation_task.nightmare_enabled()
+            )
             need_nightmare = nightmare_all or (
                     self.config.get('Farm Nightmare Nest for Daily Echo')
                     and not daily_reward_ready
-                    and not (cultivation_task and cultivation_task.nightmare_enabled())
+                    and not will_run_cultivation
             )
             if need_nightmare:
                 self.log_info('farming ALL nightmare nests ...') if nightmare_all else self.log_info('farming ONE nightmare nest ...')
@@ -199,16 +217,14 @@ class DailyTask2(EchoBoxMixin, WWOneTimeTask, BaseCombatTask):
                         if (i >= self.config.get('Task Retry')):
                             self.log_error("未能完成 4C声骸和高级技能材料，需要手动登陆游戏处理。", notify=True)
             #
-            if self.config.get(CULTIVATION_TARGET, False):
+            run_fixed_counts = farm_mode != CULTIVATION_TARGET
+            if farm_mode == CULTIVATION_TARGET:
                 current_task = 'cultivation'
                 self.info_set('current task', current_task)
                 if cultivation_task is None:
-                    self.log_info(self.tr('Cultivation Target requires Simplified Chinese; farming Tacet Suppression instead.'),
-                                  notify=True)
-                elif cultivation_task.game_lang != 'zh_CN' or abs(self.width / self.height - 16 / 9) > 0.01:
-                    self.log_error(self.tr('This task supports Simplified Chinese and 16:9 only. Adjust and retry.'),
-                                   notify=True)
-                else:
+                    self.log_info(self.tr(CULTIVATION_UNAVAILABLE), notify=True)
+                    run_fixed_counts = True
+                elif need_stamina:
                     for i in range(1, self.config.get('Task Retry') + 1):
                         try:
                             self.info_set('cultivation attempt', i)
@@ -267,11 +283,12 @@ class DailyTask2(EchoBoxMixin, WWOneTimeTask, BaseCombatTask):
                         self.screenshot(f'{datetime.now().strftime("%Y%m%d")}_DailyTask2_Simulation_Attempt_{i}')
                         if (i >= self.config.get('Task Retry')):
                             self.log_error("未能完成 模拟领域，需要手动登陆游戏处理。", notify=True)
-            if self.config.get('Run Tacet or Forgery First') == 'Forgery First':
-                forgery(); tacet()
-            else:
-                tacet(); forgery()
-            simulation()
+            if run_fixed_counts:
+                if self.config.get('Run Tacet or Forgery First') == 'Forgery First':
+                    forgery(); tacet()
+                else:
+                    tacet(); forgery()
+                simulation()
             #
             current_task = 'claim_daily'
             self.info_set('current task', current_task)
