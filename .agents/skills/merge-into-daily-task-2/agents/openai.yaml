@@ -1,0 +1,4 @@
+interface:
+  display_name: "Merge Into Daily Task 2"
+  short_description: "Port later original Daily Task changes into the enhanced task."
+  default_prompt: "Use $merge-into-daily-task-2 to port DailyTask changes made after DailyTask2's last commit."
